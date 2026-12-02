@@ -11,3 +11,9 @@
 ## Privilege Escalation
 ## Key Commands
 ## Lessons Learned
+lusrmgr.msc - program to see all users and groups
+Event viewer - diary
+- Windows logs -> Security
+- Filter current log
+- User account creation = event ID 4720
+- Someone logs in = event ID 4626

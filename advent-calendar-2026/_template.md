@@ -4,6 +4,8 @@
 
 ## Summary
 
+
+## Notes
 ## Recon
 ## Enumeration
 ## Exploitation / Foothold
