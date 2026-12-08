@@ -24,6 +24,195 @@ But first, one question. How could a single email convince an entire town, every
 
 
 ## Notes
+## Potential Phishing 1:
+TBFC Comms Team
+comms@wareville.thm
+Fri, 04 Dec 2026 10:00
+Dear Team,
+
+Here's your monthly roundup: this month's wins, a few upcoming events, and the holiday office schedule.
+
+As always, reach out to Comms if there's something you'd like to see covered next month.
+
+- Link appears legit and consistent with e-mail and name, no prior e-mail to compare to
+- Marked as legitimate
+- Correct
+
+
+## Potential Phishing 2:
+TBFC Rewards & Perks
+promo@fanbundle-rewards.info
+Thu, 03 Dec 2026 16:41
+Dear Valued Employee,
+
+As a thank you to TBFC staff, we're giving away a limited run of World Cup 2026 fan bundles this week.
+
+Claim yours before the offer closes tonight. Once the bundles run out, we won't be able to send more.
+
+- Suspicious Domain, name not addressed in e-mail despite being direct to me only, urgency and panic inducing
+- Link appears consistent with domain, but unrecognised
+- Marked as phishing
+- Correct
+
+
+## Potential Phishing 3:
+TBFC Cloud Drive Billing
+billing@cloud-tbfc-renew.info
+We Spotted Unusual Activity on Your TBFC Cloud Account
+Wed, 09 Dec 2026 14:47
+Hello,
+
+Our systems flagged some unusual activity on your TBFC Cloud account earlier today. As a courtesy, we're offering 80% off your renewal if you confirm your subscription within the next few hours.
+
+If you'd rather not renew, your access will be suspended once the review period ends, and any files tied to the account may become unrecoverable.
+
+Renewal reference: TBFC-8821
+Discount expires: tonight
+
+TBFC Cloud Billing Team
+
+- Panic inducing, urgency, weird discount or bust message
+- Link consistent with domain and display name
+- Marked as phishing
+- Correct
+
+
+## Potential Phishing 4
+TBFC IT Helpdesk
+helpdesk@wareville.thm
+Scheduled Maintenance This Weekend, No Action Needed
+Thu, 03 Dec 2026 15:45
+Hi McSkidy,
+
+We're carrying out routine maintenance Saturday night.
+
+You may see a brief service interruption, but there's nothing you need to do on your end.
+
+- Email and display name consistent, no urgency, no request to do anything
+- Link appears legit
+- Marked as Legit
+- Correct
+
+
+## Potential Phishing 5
+TBFC Cloud Drive
+sales@cloud-storage-upgrade.web.id
+Upgrade to 250GB Storage Today
+Tue, 01 Dec 2026 09:10
+
+Dear Customer,
+
+Your TBFC Cloud storage is almost full.
+
+Upgrade to 250GB today at a discounted rate before this offer ends.
+
+- Nothing too crazy or suspicious in content. Sender address is suspicious.
+- No relation to TBF, link doesn't contain anything to do with TBFC
+- Marking as phishing
+- Correct
+
+## Potential Phishing 6
+Wareville Parcel Post
+tracking@parcel-post-updates.info
+Your Order Has Shipped, Track Your Package
+Thu, 10 Dec 2026 15:22
+Hi,
+
+Good news, your order has shipped and is on its way.
+
+Track your package now so you don't miss the delivery window.
+
+- Contents seem good, typical delivery e-mail
+- E-mail seems legit, link seems legit
+- Marking as legitimate
+- Incorrect, doesn't contain TBFC or Wareville = phishing. My bad
+
+
+## Potential Phishing 7
+Wareville Parcel Post
+delivery@warevile-post.thm
+Missed Delivery: Your Package Needs a Redelivery Fee
+Sun, 06 Dec 2026 08:47
+Dear Customer,
+
+Our courier tried to deliver your package today, but nobody was home to receive it.
+
+Your package is now being held at the depot. Pay a small redelivery fee below to have it sent out again.
+
+- Doesn't seem crazy, ticks the box for Wareville Post, Link is also to Wareville Post
+- Marking as legitimate
+- Incorrect
+- Wareville was missing an 'l'....
+
+
+## Potential Phishing 8
+TBFC IT Support
+it-support@wareville.thm
+Your TBFC Password Expires in 3 Days
+Mon, 07 Dec 2026 08:00
+
+Hi McSkidy,
+
+Your TBFC network password is set to expire in 3 days under our standard rotation policy.
+
+Update it before then to avoid getting locked out. If you've already changed it recently, you can ignore this message.
+
+- Link and email address appear okay
+- We already know a legit email came from helpdesk@wareville.thm
+- Contents suspicious, why would it not detect if someone has already changed it?
+- Wouldn't personally click on this, so will select phishing
+- Incorrect, legitimate. Domain correct and addressed by name.
+
+
+## Potential Phishing 9
+Marcus Reyes
+marcus.reyes.bizdev@gmail.thm
+Business Development Opportunity
+Wed, 02 Dec 2026 10:30
+
+Hello,
+
+Hope you're doing well. I'm putting together a small team for a paid business development project, a few hours a week, fully remote.
+
+If you're interested, just reply with your resume and a good time to chat this week.
+
+- Unrecognised e-mail, paid project, fully remote, few hours (too good to be true?)
+- No links to click
+- I wouldn't reply, marking as phishing
+- Correct, phishing.
+
+## Potential Phishing 10
+TBFC Facilities
+facilities@wareville.thm
+Office Supplies Delivery Confirmation, Received at Front Desk
+Sat, 05 Dec 2026 13:20
+
+Hi McSkidy,
+
+Your recent office supplies order has arrived and is being held at the front desk for pickup.
+
+Let Facilities know if you'd like it delivered to your desk instead.
+
+- Seems legit, correct domain, Link to a trusted domain, addressed by name
+- Marking as legitimate
+- Correct
+
+
+## Potential Phishing 11
+Alicia Moreno
+alicia.moreno@wareville.thm
+Invite: 1:1 Catch-Up, Thursday 10am
+Sun, 06 Dec 2026 18:05
+
+Hi McSkidy,
+
+Sending over our regular 1:1 for Thursday at 10am. Let me know if that time no longer works for you.
+
+- Legitimate domain in email and weblink, nothing urgent, addressed by name.
+- Marking as legitimate
+- Correct
+
+
 ## Recon
 ## Enumeration
 ## Exploitation / Foothold
