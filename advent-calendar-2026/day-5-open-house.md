@@ -149,3 +149,41 @@ Theory: Hardly anyone invents a fresh username for every website they join. Peop
 
 Automate robots.txt Disallow path testing
 Use a quick script to enumerate and status-check each Disallow entry from robots.txt.
+
+- Asked Copilot about the automation and how to do it, here is the result:
+- It provided a Python script:
+
+
+import requests
+from urllib.parse import urljoin
+
+target = "http://10.114.165.52"
+
+# Download robots.txt
+response = requests.get(f"{target}/robots.txt", timeout=10)
+response.raise_for_status()
+
+print("[+] Checking robots.txt\n")
+
+# Extract Disallow entries
+for line in response.text.splitlines():
+    line = line.strip()
+
+    if line.lower().startswith("disallow:"):
+        path = line.split(":", 1)[1].strip()
+
+        if not path:
+            continue
+
+        url = urljoin(target, path)
+
+        try:
+            result = requests.get(url, timeout=10)
+
+            print(f"[{result.status_code}] {url}")
+
+            if result.status_code == 200:
+                print("    [+] Page accessible!")
+
+        except requests.RequestException as error:
+            print(f"[-] Error: {error}")
