@@ -1,4 +1,4 @@
-# Day 1 - Who's Home - user Accounts, Operating Systems, Groups, Permissions
+# Day 1 - Who's Home - User Accounts, Operating Systems, Groups, Permissions
 **Link:** https://tryhackme.com/room/useraccounts-aoc2026-cynuneio91
 **Difficulty:** Easy | **Date:** 2026-12-02 | **Tags:** web, privesc
 
