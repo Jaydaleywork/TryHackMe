@@ -1,4 +1,4 @@
-# Who's Home
+# Day 1 - Who's Home
 **Link:** https://tryhackme.com/room/useraccounts-aoc2026-cynuneio91
 **Difficulty:** Easy | **Date:** 2026-12-02 | **Tags:** web, privesc
 
@@ -41,11 +41,6 @@ Mails
 01/12/2026 03:12:47 - Remote login from betti_user
 
 
-## Recon
-## Enumeration
-## Exploitation / Foothold
-## Privilege Escalation
-## Key Commands
 ## Lessons Learned
 lusrmgr.msc - program to see all users and groups
 Event viewer - diary
