@@ -9,3 +9,5 @@ Hardly anyone invents a fresh username for every website they join. People pick 
 Automated username search tools
 - Sherlock
 - WhatsMyName
+
+Exiftool used to read MetaData
