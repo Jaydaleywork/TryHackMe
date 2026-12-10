@@ -15,33 +15,99 @@ Follow a username to the person behind it
 
 
 ## Notes
-## Recon
+Opened Firefox, visited http://10.114.165.52 That is the public website for the Wareville Gazette newspaper.
+'Our Team' section on the site lists all members of the team and their e-mail address
+Our Team
+
+The Gazette is produced by a small newsroom. If you have a story, contact the relevant desk directly.
+Name	Role	Email
+Marguerite Holloway	Editor	marguerite.holloway@gazette.thm
+Jamie Frostwood	Features Editor	jamie.frostwood@gazette.thm
+Priya Danniston	Harbour Correspondent	priya.danniston@gazette.thm
+Ade Marchetti	Business Desk	ade.marchetti@gazette.thm
+Tomas Bell	Photography	tomas.bell@gazette.thm
+Nell Okonkwo	Subscriptions	nell.okonkwo@gazette.thm
+
+We also know the e-mail formatting, so it's easy to target anyone with firstname.lastname@business.thm
+
+Visiting http://10.114.165.52/robots.txt
+
+Contents:
+User-agent: *
+Allow: /
+Disallow: /archive/
+
+Visiting http://10.114.165.52/archive/
+
+Contents:
+Contributor Archive
+
+Internal reference for the newsdesk. Byline handles are used in the copy system and on filed documents. Not linked from the public site.
+
+mholloway
+
+Marguerite Holloway has edited the Gazette since 2011. She joined from the regional desk and lives on the harbour road.
+
+jfrostwood
+
+Jamie Frostwood has written for the Gazette since 2019 and took over the features desk in 2023. Covers the town council, the harbour redevelopment, and the winter markets. Keen sea swimmer, reluctant cyclist.
+
+pdanniston
+
+Priya Danniston reports on the harbour and the fishing fleet. Joined the Gazette in 2022.
+
+amarchetti
+
+Ade Marchetti covers business and the local economy, and compiles the annual circulation figures.
+Filed documents
+
+Board papers and circulation reports are filed here for reference.
+Annual Report 2025 (PDF)
+
+
+Saving PDF to machine.
+
+Running exiftool inside cmd
+
+Metadate includes:
+root@ip-10-114-187-90:~# exiftool Downloads/WarevilleGazetteAnnualReport2025.pdf
+ExifTool Version Number         : 12.76
+File Name                       : WarevilleGazetteAnnualReport2025.pdf
+Directory                       : Downloads
+File Size                       : 2.4 kB
+File Modification Date/Time     : 2026:12:10 07:33:39+00:00
+File Access Date/Time           : 2026:12:10 07:33:39+00:00
+File Inode Change Date/Time     : 2026:12:10 07:33:39+00:00
+File Permissions                : -rw-r--r--
+File Type                       : PDF
+File Type Extension             : pdf
+MIME Type                       : application/pdf
+PDF Version                     : 1.3
+Linearized                      : No
+Author                          : jfrostwood
+Create Date                     : 2025:11:14 09:42:17+00:00
+Creator                         : Microsoft Word
+Modify Date                     : 2025:11:14 09:42:17+00:00
+Producer                        : Microsoft Word
+Subject                         : Circulation and readership review
+Title                           : The Wareville Gazette - Annual Report 2025
+Trapped                         : False
+Page Mode                       : UseNone
+Page Count                      : 1
+
+Username = jfrostwood
+
+## Recon 
 ## Enumeration
 ## Exploitation / Foothold
 ## Privilege Escalation
 ## Key Commands
 ## Lessons Learned
 
-These are the stages of hacking a machine, roughly in the order you do them. Most TryHackMe rooms follow this pattern.: 
+Theory: OSINT stands for Open Source Intelligence. "Open source" here has nothing to do with software; it just means the information is out in the open and free for anyone to access. Reading someone's public profile is OSINT. Looking up a company's staff page is OSINT. No hacking, no passwords, no laws broken. That is exactly what makes it so useful to attackers, and so hard to spot: the target never even knows you were looking.
 
-## Recon
-- Finding out what's there. Usually this means running a scan (like nmap) to see what's running on the target, e.g. "a website on port 80 and SSH on port 22".
-- Write down: the target IP, the scan command you ran, and what it found.
+Theory: Most websites have a file called robots.txt sitting at the root of the site. It is a polite note to search engines like Google, listing the pages the site owner would rather not have appear in search results. Two things to know about it. First, it is public, and you can read it just by visiting it. Second, "please don't index this" is not the same as "you can't go here". It is a note asking search engines to look away, and nothing more.
 
-## Enumeration
-- Digging deeper into what you found. If there's a website, you look for hidden pages, usernames, software versions and so on.
-- Write down: interesting pages, usernames, versions, anything that looked odd.
+Theory: Every file quietly records information about itself, called metadata. A photo remembers the camera that took it, the date, and sometimes the exact GPS location. A document remembers the program that made it and, very often, the account name of the person who wrote it. None of this shows on screen when you open the file. It is written automatically, and almost nobody publishing a file knows it is in there.
 
-## Exploitation / Foothold
-- Actually getting in, using a weakness you found to get access to the machine (a "foothold").
-- Write down: what the weakness was and the steps or commands that got you in.
-
-## Privilege Escalation
-- Once you're in as a normal user, you try to become the admin (called "root" on Linux).
-- Write down: how you went from normal user to root.
-
-## Key Commands
-- A quick list of useful commands from the room, so you can copy them later without rereading everything.
-
-## Lessons Learned
-- In your own words: what was new to you, what you got stuck on, and what you'd do differently. This section helps the learning stick the most.
+Theory: Hardly anyone invents a fresh username for every website they join. People pick a handle they like and reuse it for years, across social media, forums, gaming accounts, and work systems. So one username found in one place becomes a thread you can pull. Search for it everywhere and you start collecting the same person's accounts, one after another. There are tools that automate this, such as Sherlock and WhatsMyName, which check a single name against hundreds of sites at once.
