@@ -1,31 +1,54 @@
 #!/usr/bin/env python3
 
-# ROBOTS.TXT CHECKER
+# ==========================================
+# ROBOTS.TXT CHECKER - HOW TO USE
+# ==========================================
 #
-# Requirements:
-#   Python 3 (standard library only)
+# REQUIREMENT: Python 3 must be installed.
 #
-# Linux / Kali / TryHackMe AttackBox:
+# WINDOWS (PowerShell)
+# --------------------
+# 1. Download the script:
 #
-#   wget https://raw.githubusercontent.com/Jaydaleywork/TryHackMe/main/scripts/robotstxt-check.py
-#   python3 robotstxt-check.py
+# Invoke-WebRequest https://raw.githubusercontent.com/Jaydaleywork/TryHackMe/main/scripts/robotstxt-check.py -OutFile robotstxt-check.py
 #
-# Windows PowerShell:
+# 2. Run the script:
 #
-#   Invoke-WebRequest -Uri "https://raw.githubusercontent.com/Jaydaleywork/TryHackMe/main/scripts/robotstxt-check.py" -OutFile "robotstxt-check.py"
-#   python robotstxt-check.py
+# python robotstxt-check.py
 #
-# GitHub Codespaces:
 #
-#   python3 scripts/robotstxt-check.py
+# LINUX / KALI / TRYHACKME ATTACKBOX
+# ----------------------------------
+# 1. Download the script:
 #
-# Usage:
-#   Enter the target URL when prompted.
+# wget https://raw.githubusercontent.com/Jaydaleywork/TryHackMe/main/scripts/robotstxt-check.py
 #
-# Example:
-#   http://10.114.165.52
+# 2. Run the script:
 #
-# Only test systems you own or are authorised to assess.
+# python3 robotstxt-check.py
+#
+#
+# GITHUB CODESPACES
+# -----------------
+# If you're already inside your TryHackMe repository:
+#
+# python3 scripts/robotstxt-check.py
+#
+#
+# HOW IT WORKS
+# ------------
+# 1. Run the script.
+# 2. Enter the target URL when prompted.
+# 3. The script downloads robots.txt.
+# 4. It checks the listed Disallow paths.
+# 5. Results appear in the terminal.
+#
+# Example target: http://10.114.165.52
+#
+# Only check websites you have permission to test.
+#
+# ==========================================
+
 from urllib.request import Request, urlopen
 from urllib.error import URLError, HTTPError
 from urllib.parse import urljoin
