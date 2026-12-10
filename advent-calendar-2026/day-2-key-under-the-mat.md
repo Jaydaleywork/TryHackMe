@@ -1,4 +1,4 @@
-# Key Under the Mat
+# Day 2 - Key Under the Mat
 **Link:** https://tryhackme.com/room/passwordsecurity-aoc2026-vo0cxhha12
 **Difficulty:** Easy | **Date:** 2026-12-02 | **Tags:** web, privesc
 
@@ -47,11 +47,7 @@ Elf Tom R.
 - New job
 Tom2011 correct!
 
-## Recon
-## Enumeration
-## Exploitation / Foothold
-## Privilege Escalation
-## Key Commands
+
 ## Lessons Learned
 - MFA
 - Length
