@@ -150,6 +150,8 @@ Theory: Hardly anyone invents a fresh username for every website they join. Peop
 Automate robots.txt Disallow path testing
 Use a quick script to enumerate and status-check each Disallow entry from robots.txt.
 
+## Script to enumerate and status-check each Disallow entry from robots.txt
+
 - Asked Copilot about the automation and how to do it, here is the result:
 - It provided a Python script:
 
@@ -159,13 +161,13 @@ from urllib.parse import urljoin
 
 target = "http://10.114.165.52"
 
-## Download robots.txt
+*## Download robots.txt*
 response = requests.get(f"{target}/robots.txt", timeout=10)
 response.raise_for_status()
 
 print("[+] Checking robots.txt\n")
 
-## Extract Disallow entries
+*## Extract Disallow entries*
 for line in response.text.splitlines():
     line = line.strip()
 
@@ -187,3 +189,105 @@ for line in response.text.splitlines():
 
         except requests.RequestException as error:
             print(f"[-] Error: {error}")
+
+
+## TryHackMe's AI script version:
+
+from urllib.request import Request, urlopen
+from urllib.error import URLError, HTTPError
+
+base = input("Gazette base URL (for example, http://<target-IP>): ").rstrip("/")
+
+try:
+    with urlopen(base + "/robots.txt", timeout=10) as response:
+        robots = response.read().decode("utf-8", errors="replace")
+except (URLError, TimeoutError) as error:
+    raise SystemExit(f"Could not fetch robots.txt: {error}")
+
+paths = [
+    line.split(":", 1)[1].strip()
+    for line in robots.splitlines()
+    if line.strip().lower().startswith("disallow:")
+    and line.split(":", 1)[1].strip()
+]
+
+for path in paths:
+    url = base + (path if path.startswith("/") else "/" + path)
+    request = Request(url, method="HEAD")
+    try:
+        with urlopen(request, timeout=10) as response:
+            print(response.status, url)
+    except HTTPError as error:
+        print(error.code, url)
+    except (URLError, TimeoutError) as error:
+        print("unreachable", url, error)
+
+
+## Some websites don't support HEAD requests.
+
+For example:
+
+200 = The requested resource is accessible.
+403 = Access forbidden.
+404 = Resource not found.
+405 = The server doesn't support that request method.
+A 405 doesn't necessarily mean the page is inaccessible.
+
+
+# Fallback script, which resorts to GET if HEAD requests aren't supported:
+
+from urllib.request import Request, urlopen
+from urllib.error import URLError, HTTPError
+from urllib.parse import urljoin
+
+base = input("Enter target URL (e.g. http://10.114.165.52): ").rstrip("/")
+
+*## Download robots.txt*
+try:
+    with urlopen(base + "/robots.txt", timeout=10) as response:
+        robots = response.read().decode("utf-8", errors="replace")
+
+except (URLError, TimeoutError) as error:
+    raise SystemExit(f"Could not fetch robots.txt: {error}")
+
+**##Extract Disallow paths*
+paths = [
+    line.split(":", 1)[1].strip()
+    for line in robots.splitlines()
+    if line.strip().lower().startswith("disallow:")
+    and line.split(":", 1)[1].strip()
+]
+
+if not paths:
+    print("No Disallow paths found.")
+    raise SystemExit
+
+print(f"\nFound {len(paths)} Disallow path(s).\n")
+
+*## Check each discovered URL*
+for path in paths:
+    url = urljoin(base + "/", path)
+
+    request = Request(url, method="HEAD")
+
+    try:
+        with urlopen(request, timeout=10) as response:
+            print(response.status, url)
+
+    except HTTPError as error:
+        if error.code in (405, 501):
+            try:
+                with urlopen(url, timeout=10) as response:
+                    print(response.status, url, "(GET fallback)")
+
+            except HTTPError as get_error:
+                print(get_error.code, url, "(GET fallback)")
+
+            except (URLError, TimeoutError) as get_error:
+                print("unreachable", url, get_error)
+
+        else:
+            print(error.code, url)
+
+    except (URLError, TimeoutError) as error:
+        print("unreachable", url, error)
