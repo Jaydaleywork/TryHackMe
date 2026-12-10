@@ -1,99 +1,121 @@
 # Day 7 Home (Page) Alone
-**Link:** https://tryhackme.com/room/webbasics-aoc2026-hap1rzb4an
+
+**Link:** https://tryhackme.com/room/webbasics-aoc2026-hap1rzb4an  
 **Difficulty:** Easy | **Date:** 2026-12-12/13 | **Tags:** web, privesc
 
+---
+
 ## Summary
+
 Learn how the web works and meet new AoC characters along the way.
 
 Home alone in an empty Wareville, McSkidy isn't ready to panic. Last week on Day 6, she used an LLM to investigate the email that sent Wareville away on holiday. Today, it's time to focus on the suspicious URL buried inside it. By taking it apart and learning how the website really works, we will uncover who was behind the phishing email and learn many things along the way.
 
+---
+
 ## Learning Objectives
-Learn the building blocks of a web page: HTML, CSS, and JS
-Explore how the World Wide Web works behind the scenes
-Investigate the URL and get closer to uncovering the AoC mystery
+
+- Learn the building blocks of a web page: HTML, CSS, and JS.
+- Explore how the World Wide Web works behind the scenes.
+- Investigate the URL and get closer to uncovering the AoC mystery.
+
+---
 
 ## Notes
-Investigating suspicious link  https://tbfc-holiday-2026.thm/confirm
 
-Base site looks like a nice normal HR site, requesting Full Name, Department / Team, what systems and apps are used daily, current system password, and security tools used by team
+### Investigating the suspicious link
 
-Code behind the site:
+**URL:** `https://tbfc-holiday-2026.thm/confirm`
 
+The base site looks like a normal HR portal. It requests:
+
+- Full Name
+- Department / Team
+- Systems and applications used daily
+- Current system password
+- Security tools used by the team
+
+### HTML source of the site
+
+```html
 <!DOCTYPE html>
 <html>
- 
-  <head>
-    <title>TBFC Holiday Gift Portal</title>
-    <style>
-      body   { background: #fdf6e3; font-family: Arial; }
-      h1     { color: #1a4731; }
-      button { background: #c9a84c; color: #1a4731; }
-    </style>
-  </head>
- 
-  <body>
-    <h1>🎄 TBFC Holiday Gift Portal</h1>
-    <p>Please confirm your details below.</p>
- 
-    <form method="POST" action="/submit">
- 
-      <label>Full Name</label>
-      <input type="text" value="Sarah" />
- 
-      <label>Department / Team</label>
-      <input type="text" />
- 
-      <label>Which systems and applications do you use daily?</label>
-      <textarea rows="2"></textarea>
- 
-      <label>For account verification, please enter your current system password</label>
-      <input type="password" />
- 
-      <label>What security tools does your team use?</label>
-      <textarea rows="2"></textarea>
-      <small>Our IT team uses this to ensure your systems stay correctly configured during your time off.</small>
- 
-      <button type="submit">Claim My Gift →</button>
- 
-    </form>
-  </body>
- 
+
+<head>
+  <title>TBFC Holiday Gift Portal</title>
+  <style>
+    body { background: #fdf6e3; font-family: Arial; }
+    h1 { color: #1a4731; }
+    button { background: #c9a84c; color: #1a4731; }
+  </style>
+</head>
+
+<body>
+  <h1>🎄 TBFC Holiday Gift Portal</h1>
+  <p>Please confirm your details below.</p>
+
+  <form method="POST" action="/submit">
+    <label>Full Name</label>
+    <input type="text" value="Sarah" />
+
+    <label>Department / Team</label>
+    <input type="text" />
+
+    <label>Which systems and applications do you use daily?</label>
+    <textarea rows="2"></textarea>
+
+    <label>For account verification, please enter your current system password</label>
+    <input type="password" />
+
+    <label>What security tools does your team use?</label>
+    <textarea rows="2"></textarea>
+    <small>Our IT team uses this to ensure your systems stay correctly configured during your time off.</small>
+
+    <button type="submit">Claim My Gift →</button>
+  </form>
+</body>
+
 </html>
+```
 
+### Important lines in the source
 
-Line 1
-<!DOCTYPE html>
-Tells the browser: this is a web page. Without it, browsers guess and often guess wrong.
+**Line 1: `<!DOCTYPE html>`**  
+Tells the browser to use modern HTML standards. Without it, browsers may enter a compatibility rendering mode.
 
-Lines 6–10
-<style> block
-CSS: controls colours, fonts, and layout. This is what makes the page look like a professional HR portal.
+**Lines 6–10: `<style>` block**  
+CSS controls colours, fonts and layout. This helps the page look like a professional HR portal.
 
-Line 17
-method="POST"
-POST sends data to the server when the form is submitted. GET only fetches a page.
+**Line 17: `method="POST"`**  
+The form submits data to the server using POST. GET is typically used to retrieve resources, though GET requests can also carry parameters.
 
-Lines 28–29
-type="password"
-A real HR form never asks for your system password. This is the field that should have stopped everyone.
+**Lines 28–29: `type="password"`**  
+A legitimate HR gift form should not ask for your system password. This is a major phishing warning sign.
 
-Line 35
-type="submit"
-Clicking "Claim My Gift" triggers the POST request, sending everything in the form to the server.
+**Line 35: `type="submit"`**  
+Clicking **Claim My Gift** submits the form, sending its submitted fields to the server.
 
-
-
+---
 
 ## Lessons Learned
-## HTML
-Tags:
-<html> </html> - The whole HTML page should be wrapped in the <html> tag
-<head> </head> - for styles and JavaScript
-<body> </body> Content actually seen on the web page, like paragraphs
 
-Simple HTML web page example:
+### HTML
 
-           <!DOCTYPE html>
+HTML provides the structure of a web page.
+
+**`<html>...</html>`**  
+Wraps the HTML document.
+
+**`<head>...</head>`**  
+Contains metadata, page title and links or embedded styles and scripts.
+
+**`<body>...</body>`**  
+Contains visible content such as headings and paragraphs.
+
+**Simple HTML page:**
+
+```html
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <title>AoC Website</title>
@@ -102,100 +124,148 @@ Simple HTML web page example:
   <img src="https://tryhackme.com/img/favicon.png" width="100px">
   <h2>Welcome to Wareville!</h2>
   <p>
-  This town is home to the places that keep the Christmas running:
-  the town hall, harbour, power grid, TBFC office, and more.
-  Don't forget to visit The Rusty Packet, our local pub!
+    This town is home to the places that keep the Christmas running:
+    the town hall, harbour, power grid, TBFC office, and more.
+    Don't forget to visit The Rusty Packet, our local pub!
   </p>
 </body>
 </html>
+```
 
+### CSS (Cascading Style Sheets)
 
-## CSS (Cascading Style Sheets)
-- Defines the style of HTML elements: colors, fonts, sizes, alignment, and backgrounds. 
-- Without CSS, every website would look the same - and pretty boring. 
-- CSS syntax is different from HTML: instead of tags, you write rules
+CSS defines the appearance of HTML elements, including colours, fonts, sizes, alignment and backgrounds. CSS uses selectors and rules rather than HTML tags.
 
-Tags:
-h1 { color: red; } makes all headings red
+**Example rule:** `h1 { color: red; }`  
+Makes all `h1` headings red.
 
+**Same page, with CSS added:**
 
-Same page, but with CSS:
-           <!DOCTYPE html>
+```html
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <title>AoC Website</title>
-<style>
-  body {    /* #f0f4f8 is light-blue in hex */
-    background-color: #f0f4f8;
-    text-align: center;
-    font-family: "Comic Sans MS", cursive;
-    max-width: 600px;
-    margin: 40px auto;
-  }
-  h2 {
-    color: red;
-  }
-</style>
+  <style>
+    body { /* #f0f4f8 is light-blue in hex */
+      background-color: #f0f4f8;
+      text-align: center;
+      font-family: "Comic Sans MS", cursive;
+      max-width: 600px;
+      margin: 40px auto;
+    }
+    h2 {
+      color: red;
+    }
+  </style>
 </head>
 <body>
   <img src="https://tryhackme.com/img/favicon.png" width="100px">
   <h2>Welcome to Wareville!</h2>
   <p>
-  This town is home to the places that keep the Christmas running:
-  the town hall, harbour, power grid, TBFC office, and more.
-  Don't forget to visit The Rusty Packet, our local pub!
+    This town is home to the places that keep the Christmas running:
+    the town hall, harbour, power grid, TBFC office, and more.
+    Don't forget to visit The Rusty Packet, our local pub!
   </p>
 </body>
 </html>
+```
 
-## JavaScript
-JavaScript is at the core of modern websites. Without it, sites are static: no animations, no pop-ups, no sounds and notifications, no interactivity. A simple phishing page like the one you just saw doesn't need JavaScript, but complex apps like TryHackMe can't function without it. JavaScript is a big topic, so let's skip the details for now.
+### JavaScript
 
-## DNS
-In short, DNS is a protocol that translates human-readable labels like tbfc-holiday-2026.thm (domain names) into numbers like 10.10.87.42 (IP addresses). Machines only understand IP addresses, so DNS resolution is very important - it happens every time you open any website.
+JavaScript adds behaviour and interactivity to websites, such as animations, pop-ups, notifications and dynamic updates. A simple phishing form can work without JavaScript, while more complex web applications often rely on it heavily.
 
-## HTTP
-Process:
-Once your browser locates the website's IP address, it connects to it. Both your browser and billions of websites worldwide follow the rules of HTTP (Hypertext Transfer Protocol). By these rules, your browser starts with a request, such as "give me the /confirm page". The website then finds the page on its server and creates a response: the HTML, CSS, and JavaScript for that page. In summary, the whole process looks like this:
+### DNS
 
-You open the URL, such as https://tbfc-holiday-2026.thm/confirm
-Your browser resolves tbfc-holiday-2026.thm to 10.10.87.42 IP
-Your browser connects to the resolved IP address
-Your browser gets the page from the URL: /confirm
-Your browser requests the page via the HTTP protocol
-The website responds to you with the web page conten
+DNS translates domain names such as `tbfc-holiday-2026.thm` into IP addresses such as `10.10.87.42`. The browser uses the resolved address to connect to the server. DNS lookups are commonly needed when visiting websites, although cached results may be reused.
 
+### HTTP
 
-GET: Used when you simply open the page in a web browser
-POST: Used when you log in, send a form, add a comment, etc.
-DELETE: Used when you want to delete a comment, user, etc.
-And many other methods
+HTTP (Hypertext Transfer Protocol) defines how clients and servers exchange requests and responses. HTTPS uses HTTP over an encrypted connection.
 
-User-Agent header describes your browser and OS. In response, the server sends data, its own headers, and a status code.
-200 means OK
-404 means Not Found
+**Typical process:**
 
-## DNS Lookup process
-DNS Lookup
-Before any page loads, your browser has to turn the name into an address.
+1. Open `https://tbfc-holiday-2026.thm/confirm`.
+2. The browser resolves `tbfc-holiday-2026.thm` to `10.10.87.42` (example from the room).
+3. The browser connects to that address, typically over HTTPS.
+4. It requests the `/confirm` resource using HTTP.
+5. The server responds with content and headers; the browser may make further requests for CSS, JavaScript and images.
 
-Your browser -> Asks: "what is the address for..." tbfc-holiday-2026.thm -> DNS resolver
+**Common HTTP methods**
 
-DNS resolver -> Replies with the server's IP address -> 10.10.87.42 -> Your browser
+**`GET`**  
+Retrieves a resource, such as opening a web page.
 
-Your browser -> Connects to that IP and requests the page -> https://10.10.87.42 -> Web server
+**`POST`**  
+Submits data, such as a form or comment.
 
-Request - Browser -> server
+**`DELETE`**  
+Requests deletion of a resource, when supported and authorised.
 
-GET /confirm HTTP/1.1 - A request to GET the confirm page
-Host: tbfc-holiday-2026.thm - Domain you requested to access
-User-Agent: Mozilla/5.0 - The identifier of your web browser
-Accept: text/html - Formats your browser accepts
-Response - server → browser
-HTTP/1.1 200 OK - Server's status code (200 OK)
-Content-Type: text/html - The body is an HTML page
-Content-Length: 1842 - Size of the HTML page in bytes
-Set-Cookie: session=abc123; HttpOnly - Server stores a record in your browser
-<!DOCTYPE html> - Start of the HTML page (Tab 2)
+**Headers and status codes**
+
+**`User-Agent`**  
+Identifies the client software and often its operating system.
+
+**`200 OK`**  
+The request succeeded.
+
+**`404 Not Found`**  
+The server could not find the requested resource.
+
+### DNS lookup process
+
+1. **Browser → DNS resolver:** What is the IP address of `tbfc-holiday-2026.thm`?
+2. **DNS resolver → Browser:** Returns `10.10.87.42`.
+3. **Browser → Web server:** Connects to the resolved address and requests the page using the domain name.
+
+### Example HTTP request
+
+```http
+GET /confirm HTTP/1.1
+Host: tbfc-holiday-2026.thm
+User-Agent: Mozilla/5.0
+Accept: text/html
+```
+
+**`GET /confirm HTTP/1.1`**  
+Requests the `/confirm` page.
+
+**`Host`**  
+Specifies the requested domain.
+
+**`User-Agent`**  
+Identifies the browser/client.
+
+**`Accept`**  
+Indicates content types the browser accepts.
+
+### Example HTTP response
+
+```http
+HTTP/1.1 200 OK
+Content-Type: text/html
+Content-Length: 1842
+Set-Cookie: session=abc123; HttpOnly
+
+<!DOCTYPE html>
 <html>
-<head><title>TBFC Holiday...
+<head><title>TBFC Holiday...</title></head>
+```
+
+**`HTTP/1.1 200 OK`**  
+Indicates success.
+
+**`Content-Type: text/html`**  
+Identifies the response body as HTML.
+
+**`Content-Length: 1842`**  
+Indicates the response body length in bytes.
+
+**`Set-Cookie: session=abc123; HttpOnly`**  
+Asks the browser to store a cookie. `HttpOnly` prevents client-side JavaScript from reading that cookie.
+
+**`<!DOCTYPE html>`**  
+Marks the beginning of an HTML document in the response body.
+
+*Note: The original notes ended partway through the HTTP response example. The example above is closed for readability, not presented as a complete captured response.*
