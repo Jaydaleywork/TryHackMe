@@ -1,3 +1,8 @@
+# on attackbox:
+# wget https://raw.githubusercontent.com/Jaydaleywork/TryHackMe/main/scripts/robotstxt-check.py
+
+# execute - python3 robots_check.py
+
 #!/usr/bin/env python3
 
 from urllib.request import Request, urlopen
