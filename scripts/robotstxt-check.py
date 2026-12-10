@@ -1,10 +1,31 @@
-# on attackbox:
-# wget https://raw.githubusercontent.com/Jaydaleywork/TryHackMe/main/scripts/robotstxt-check.py
-
-# execute - python3 robotstxt-check.py
-
 #!/usr/bin/env python3
 
+# ROBOTS.TXT CHECKER
+#
+# Requirements:
+#   Python 3 (standard library only)
+#
+# Linux / Kali / TryHackMe AttackBox:
+#
+#   wget https://raw.githubusercontent.com/Jaydaleywork/TryHackMe/main/scripts/robotstxt-check.py
+#   python3 robotstxt-check.py
+#
+# Windows PowerShell:
+#
+#   Invoke-WebRequest -Uri "https://raw.githubusercontent.com/Jaydaleywork/TryHackMe/main/scripts/robotstxt-check.py" -OutFile "robotstxt-check.py"
+#   python robotstxt-check.py
+#
+# GitHub Codespaces:
+#
+#   python3 scripts/robotstxt-check.py
+#
+# Usage:
+#   Enter the target URL when prompted.
+#
+# Example:
+#   http://10.114.165.52
+#
+# Only test systems you own or are authorised to assess.
 from urllib.request import Request, urlopen
 from urllib.error import URLError, HTTPError
 from urllib.parse import urljoin
