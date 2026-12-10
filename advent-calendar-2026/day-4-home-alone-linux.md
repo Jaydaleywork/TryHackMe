@@ -1,4 +1,4 @@
-# Day 4 /home Alone
+# Day 4 - /home Alone - Linux
 **Link:** https://tryhackme.com/room/linuxcli-aoc2026-h0bct7wopg
 **Difficulty:** Easy | **Date:** 2026-09-12 | **Tags:** web, privesc
 
@@ -232,12 +232,6 @@ reply() {
 }
 - Investigating scrip, key THM{m3rry_chr1stm4s_mcsk1dy}
 
-
-## Recon
-## Enumeration
-## Exploitation / Foothold
-## Privilege Escalation
-## Key Commands
 
 ## Debrief
 You opened the web application script in a scrollable pager, enabling careful review of the application logic for embedded secrets.
