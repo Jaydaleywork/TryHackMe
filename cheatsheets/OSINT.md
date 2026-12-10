@@ -12,38 +12,60 @@ Automated username search tools
 
 Exiftool used to read MetaData
 
-Automation tool for scraping robots.txt
+## Automation tool for scraping robots.txt
 
-import requests
+from urllib.request import Request, urlopen
+from urllib.error import URLError, HTTPError
 from urllib.parse import urljoin
 
-target = "URL"
+base = input("Enter target URL (e.g. http://10.114.165.52): ").rstrip("/")
 
-# Download robots.txt
-response = requests.get(f"{target}/robots.txt", timeout=10)
-response.raise_for_status()
+*## Download robots.txt*
+try:
+    with urlopen(base + "/robots.txt", timeout=10) as response:
+        robots = response.read().decode("utf-8", errors="replace")
 
-print("[+] Checking robots.txt\n")
+except (URLError, TimeoutError) as error:
+    raise SystemExit(f"Could not fetch robots.txt: {error}")
 
-# Extract Disallow entries
-for line in response.text.splitlines():
-    line = line.strip()
+*## Extract Disallow paths*
+paths = [
+    line.split(":", 1)[1].strip()
+    for line in robots.splitlines()
+    if line.strip().lower().startswith("disallow:")
+    and line.split(":", 1)[1].strip()
+]
 
-    if line.lower().startswith("disallow:"):
-        path = line.split(":", 1)[1].strip()
+if not paths:
+    print("No Disallow paths found.")
+    raise SystemExit
 
-        if not path:
-            continue
+print(f"\nFound {len(paths)} Disallow path(s).\n")
 
-        url = urljoin(target, path)
+*## Check each discovered URL*
+for path in paths:
+    url = urljoin(base + "/", path)
 
-        try:
-            result = requests.get(url, timeout=10)
+    request = Request(url, method="HEAD")
 
-            print(f"[{result.status_code}] {url}")
+    try:
+        with urlopen(request, timeout=10) as response:
+            print(response.status, url)
 
-            if result.status_code == 200:
-                print("    [+] Page accessible!")
+    except HTTPError as error:
+        if error.code in (405, 501):
+            try:
+                with urlopen(url, timeout=10) as response:
+                    print(response.status, url, "(GET fallback)")
 
-        except requests.RequestException as error:
-            print(f"[-] Error: {error}")
+            except HTTPError as get_error:
+                print(get_error.code, url, "(GET fallback)")
+
+            except (URLError, TimeoutError) as get_error:
+                print("unreachable", url, get_error)
+
+        else:
+            print(error.code, url)
+
+    except (URLError, TimeoutError) as error:
+        print("unreachable", url, error)
