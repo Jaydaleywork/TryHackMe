@@ -159,13 +159,13 @@ from urllib.parse import urljoin
 
 target = "http://10.114.165.52"
 
-# Download robots.txt
+## Download robots.txt
 response = requests.get(f"{target}/robots.txt", timeout=10)
 response.raise_for_status()
 
 print("[+] Checking robots.txt\n")
 
-# Extract Disallow entries
+## Extract Disallow entries
 for line in response.text.splitlines():
     line = line.strip()
 
