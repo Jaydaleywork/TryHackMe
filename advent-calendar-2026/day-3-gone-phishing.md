@@ -1,4 +1,4 @@
-# Gone Phishing
+# Day 3 - Gone Phishing
 **Link:** https://tryhackme.com/room/phishing-aoc2026-o2380uhfet
 **Difficulty:** Easy | **Date:** 2026-12-05 | **Tags:** web, privesc
 
@@ -213,10 +213,5 @@ Sending over our regular 1:1 for Thursday at 10am. Let me know if that time no l
 - Correct
 
 
-## Recon
-## Enumeration
-## Exploitation / Foothold
-## Privilege Escalation
-## Key Commands
 ## Lessons Learned
 
