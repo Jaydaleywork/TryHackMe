@@ -11,3 +11,39 @@ Automated username search tools
 - WhatsMyName
 
 Exiftool used to read MetaData
+
+Automation tool for scraping robots.txt
+
+import requests
+from urllib.parse import urljoin
+
+target = "URL"
+
+# Download robots.txt
+response = requests.get(f"{target}/robots.txt", timeout=10)
+response.raise_for_status()
+
+print("[+] Checking robots.txt\n")
+
+# Extract Disallow entries
+for line in response.text.splitlines():
+    line = line.strip()
+
+    if line.lower().startswith("disallow:"):
+        path = line.split(":", 1)[1].strip()
+
+        if not path:
+            continue
+
+        url = urljoin(target, path)
+
+        try:
+            result = requests.get(url, timeout=10)
+
+            print(f"[{result.status_code}] {url}")
+
+            if result.status_code == 200:
+                print("    [+] Page accessible!")
+
+        except requests.RequestException as error:
+            print(f"[-] Error: {error}")
