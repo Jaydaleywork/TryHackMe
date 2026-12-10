@@ -1,4 +1,4 @@
-# Day 3 - Gone Phishing
+# Day 3 - Gone Phishing - Phishing Basics
 **Link:** https://tryhackme.com/room/phishing-aoc2026-o2380uhfet
 **Difficulty:** Easy | **Date:** 2026-12-05 | **Tags:** web, privesc
 
