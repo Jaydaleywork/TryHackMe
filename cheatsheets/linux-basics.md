@@ -1,45 +1,114 @@
-pwd - stands for "print working directory" and it tells you exactly where you currently are in the file system. It doesn't take any real beginner-friendly flags; it's about as simple as commands get, and you'll use it constantly to stay oriented.
+# Linux Command Cheat Sheet
 
+A quick reference for basic Linux commands and concepts.
 
-ls (LS) - lists the contents of a directory. On its own it just shows names 
+---
 
-ls -l (LS -L) - gives you a more detailed view (permissions, size, last modified date) 
+## Navigation and Files
 
-ls -a (LS -A) - shows hidden files too (anything starting with a dot). You'll see both used a lot as you get more comfortable.
+*`pwd`*  
+**What it does:** Stands for "print working directory" and shows your current location in the filesystem.  
+**When to use it:** To check which directory you're working in.
 
+*`ls`*  
+**What it does:** Lists the contents of a directory.  
+**When to use it:** To see the files and folders available.
 
-whoami - tells you which user you're currently logged in as, handy on any machine you didn't set up yourself. 
+*`ls -l`*  
+**What it does:** Shows a detailed listing, including permissions, ownership, size and modification time.  
+**When to use it:** To inspect file details.
 
-hostname - does the same job for the machine itself, printing the name it's been given on the network. By default on most Linux systems, a standard shell prompt will look like this: [username@hostname directory]$ but there are variations and you can also customize it.
+*`ls -a`*  
+**What it does:** Includes hidden files and directories, whose names usually start with a dot.  
+**When to use it:** To find configuration files that don't appear in a normal listing.
 
+*`cat`*  
+**What it does:** Prints file contents to the terminal.  
+**When to use it:** To read short text files, for example `cat notes.txt`.
 
-uptime - tells you how long the system has been running since it last booted, plus how many users are logged in and how busy it is. 
+*`less`*  
+**What it does:** Opens text in a scrollable pager.  
+**When to use it:** To read longer files, for example `less notes.txt`. Press `q` to exit.
 
-uptime -p - Add -p ("pretty") for a plain-English version if the default format looks a bit cryptic.
+*`cd`*  
+**What it does:** Stands for "change directory" and moves you to another directory.  
+**When to use it:** To navigate the filesystem, for example `cd /var/www/`. The `/var/www/` path is relevant to many Apache web-server setups, including the TryHackMe machine, but not every Linux system.
 
+---
 
-cat - ("concatenate") prints the entire contents of a file straight to your terminal. It's the simplest way to read a short file. 
+## User and System Information
 
-cat less - For longer ones, commands like less let you scroll, but in this case, cat does the job perfectly.
+*`whoami`*  
+**What it does:** Displays the current effective username.  
+**When to use it:** To check which account your shell is running as.
 
+*`hostname`*  
+**What it does:** Prints the machine's hostname.  
+**When to use it:** To identify the system you're connected to.
 
-lsb_release -a - prints details about the specific Linux distribution installed, useful for quickly checking what you're working with. The -a flag just means "show all available info".
+**Shell prompt example:** `username@hostname:~$`  
+Prompts vary by Linux distribution and configuration.
 
+*`uptime`*  
+**What it does:** Shows how long the system has been running, logged-in user count and load averages.  
+**When to use it:** To get a quick view of system uptime and load.
 
-free - shows memory (RAM) usage, RAW Bytes
+*`uptime -p`*  
+**What it does:** Shows uptime in a more readable format.  
+**When to use it:** When you just need to know how long the machine has been running.
 
-free -h - human-readable version of free, MB and GB
+*`lsb_release -a`*  
+**What it does:** Displays Linux distribution information, if the `lsb_release` utility is installed.  
+**When to use it:** To identify the distribution and release version.
 
-df - shows disk usage, RAW Bytes
+---
 
-df -h - human-readable version of DF, MB and GB
+## Memory and Disk Usage
 
+*`free`*  
+**What it does:** Shows RAM and swap usage, usually in kibibytes by default.  
+**When to use it:** To check available memory.
 
-systemctl status - shows you whether a specific background service is running, and since when. If the output drops you into a scrollable view instead of returning straight to your prompt, press q to get back out. Running the command with no parameters will display the overall runtime status of the system.
+*`free -h`*  
+**What it does:** Displays memory figures in human-readable units such as MiB and GiB.  
+**When to use it:** To make memory usage easier to interpret.
 
-cd - ("change directory") moves you into a different folder. (Apache's default web content lives under /var/www/ and that's the natural place to start looking for whatever this server is actually running - ONLY RELEVANT TO WORKBOX).
+*`df`*  
+**What it does:** Reports filesystem disk-space usage, normally in 1K blocks by default.  
+**When to use it:** To check used and available filesystem space.
 
+*`df -h`*  
+**What it does:** Displays filesystem sizes in human-readable units.  
+**When to use it:** To quickly check whether a disk is running low on space.
 
-Bash scripts are files containing a series of commands like the ones you have used so far. They are denoted by the .sh extension, are coloured in green on certain terminals, and have the execute permission set.
+---
 
-The pipe character | is used to combine two or more commands and, in this way, the output of the first command acts as the input to the second command, and then the output from that command goes to the next command, and so on. In this case, you will pipe the output of cat as input for less so that you can scroll up or down using the arrow keys. To exit, press q.
+## Services and Processes
+
+*`systemctl status`*  
+**What it does:** Shows an overview of the systemd manager's status.  
+**When to use it:** To inspect the overall state of services on a system using systemd.
+
+*`systemctl status apache2`*  
+**What it does:** Shows the status of the named service, including whether it is active and recent log messages.  
+**When to use it:** To investigate a particular service. Replace `apache2` with the relevant service name. Press `q` to exit the pager if one opens.
+
+---
+
+## Shell Scripting and Pipes
+
+*Bash scripts (`.sh`)*  
+**What they are:** Text files containing shell commands. The `.sh` extension is a naming convention, not a requirement.  
+**When to use them:** To automate repeated command-line tasks. Execution depends on how the script is invoked and its permissions.
+
+*Pipe (`|`)*  
+**What it does:** Sends the output of one command into the input of another.  
+**When to use it:** To combine commands, such as viewing long output in a pager.
+
+**Example:**
+
+```bash
+cat notes.txt | less
+```
+
+This sends the output of `cat` into `less`, allowing you to scroll through it. Press `q` to exit. You can also simply use `less notes.txt`.
