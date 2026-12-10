@@ -1,4 +1,4 @@
-# Day 5 - Open House
+# Day 5 - Open House - OSINT
 **Link:** https://tryhackme.com/room/osint-aoc2026-ux3m6ejgdy
 **Difficulty:** Easy | **Date:** 2026-12-10 | **Tags:** web, privesc
 
