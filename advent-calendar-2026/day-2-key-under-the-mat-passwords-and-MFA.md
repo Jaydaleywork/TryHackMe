@@ -1,4 +1,4 @@
-# Day 2 - Key Under the Mat
+# Day 2 - Key Under the Mat - Passwords and MFA
 **Link:** https://tryhackme.com/room/passwordsecurity-aoc2026-vo0cxhha12
 **Difficulty:** Easy | **Date:** 2026-12-02 | **Tags:** web, privesc
 
