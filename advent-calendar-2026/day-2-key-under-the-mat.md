@@ -9,7 +9,7 @@ McSkidy started investigating and the picture became painfully clear. The compro
 
 With the immediate incident contained, McSkidy turns to you. Before the team can draft training materials to teach stronger password policies for every elf in Wareville, you need to understand exactly why those passwords failed and what makes a password truly strong.
 
-Learning Objectives
+## Learning Objectives
 By the end of this room, you will be able to:
 
 Understand what makes a password weak or strong.
