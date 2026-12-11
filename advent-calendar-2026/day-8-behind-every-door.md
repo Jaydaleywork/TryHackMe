@@ -21,6 +21,57 @@ Find an exposed configuration file and use it to log into an admin panel
 
 
 ## Notes
+Websites have all different pages, nicely labelled to click on and visit, however not all accessible pages are labelled. Admin login page, folder of backup files, settings files... accessible if you visit the site directly.
+
+Directory brute forcing is a tool used to automatically try thousands of common names in seconds, telling you which ones exist.
+
+Lists of common names are a form of dictionary attacks.
+
+Pure brute-force can also work, but will try every single combination in a systematic order, could take hours, or days.
+
+Gobuster is a directory brute-force tool.
+
+Pure brute-force is used where dictionary doesn't work.
+
+
+Opened up The Wareville Gazette site.
+
+Gobuster requires a target site and a wordlist. A wordlist is a text file with one folder or file name guess per line, like admin, login, backup, config
+
+Opened terminal, pasted gobuster dir -u http://10.114.173.66 -w /usr/share/wordlists/dirb/common.txt
+
+gobuster dir - search for hidden folders and files
+-u http://10.114.173.66 - here's the website to check
+-w /usr/share/wordlists/dirb/common.txt - here's the list of names to try
+
+Results::
+root@ip-10-114-187-7:~# gobuster dir -u http://10.114.173.66 -w /usr/share/wordlists/dirb/common.txt
+===============================================================
+Gobuster v3.6
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
+===============================================================
+[+] Url:                     http://10.114.173.66
+[+] Method:                  GET
+[+] Threads:                 10
+[+] Wordlist:                /usr/share/wordlists/dirb/common.txt
+[+] Negative Status codes:   404
+[+] User Agent:              gobuster/3.6
+[+] Timeout:                 10s
+===============================================================
+Starting gobuster in directory enumeration mode
+===============================================================
+/.hta                 (Status: 403) [Size: 278]
+/.htpasswd            (Status: 403) [Size: 278]
+/admin                (Status: 301) [Size: 314] [--> http://10.114.173.66/admin/]
+/.htaccess            (Status: 403) [Size: 278]
+/index.html           (Status: 200) [Size: 5548]
+/server-status        (Status: 403) [Size: 278]
+Progress: 4614 / 4615 (99.98%)
+===============================================================
+Finished
+===============================================================
+root@ip-10-114-187-7:~# 
+
 
 
 
