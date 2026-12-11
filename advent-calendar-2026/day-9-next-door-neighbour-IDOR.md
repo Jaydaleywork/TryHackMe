@@ -48,6 +48,25 @@ The first attempt is usually to disguise it. Instead of user_id=54, the site sen
 
 Theory: NTQ= is just the number 54 written in Base64, which is a way of rewriting data using a limited set of characters. It is a disguise, not a lock. Anything written in Base64 can be turned straight back with no password and no effort, either with the base64 -d command or by pasting it into the free web tool CyberChef.
 
+## Debrief
+Changing the user_id parameter exposed another subscriber's data and reached the high-value Head of Security account, demonstrating broken access control.
+
+Confirms that object references were trusted without server-side authorization checks.
+
+Flow:
+- Log in and observe the user_id parameter
+- Change the value to access other accounts
+- Request user_id=1 to reach the target record
+
+
+Enumeration jumped across scattered IDs without a clear pattern, which made the search less efficient before reaching user_id=1.
+
+Flow:
+- Load own account page with user_id parameter
+- Test nearby values to confirm the pattern
+- Target low-numbered IDs for high-value accounts
+
+
 
 
 ## Lessons Learned
