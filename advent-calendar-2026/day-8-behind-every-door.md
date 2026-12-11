@@ -40,6 +40,7 @@ Gobuster requires a target site and a wordlist. A wordlist is a text file with o
 
 Opened terminal, pasted gobuster dir -u http://10.114.173.66 -w /usr/share/wordlists/dirb/common.txt
 
+
 gobuster dir - search for hidden folders and files
 -u http://10.114.173.66 - here's the website to check
 -w /usr/share/wordlists/dirb/common.txt - here's the list of names to try
@@ -73,6 +74,93 @@ Finished
 root@ip-10-114-187-7:~# 
 
 
+Status code	
+200	Found it, and it's open; this is a real page you can visit
+301	Found it, but it redirects somewhere else; still worth a look
+403	Found it, but it's locked. Interesting, but not somewhere we can get into today
+
+
+http://10.114.173.66/admin/ - staff login page
+
+
+Running same command instead, this time running -x env at the end. This should search the same list but .env at the end, small settings files. Could store database logins or admin passwords.
+
+
+root@ip-10-114-187-7:~# gobuster dir -u http://10.114.173.66 -w /usr/share/wordlists/dirb/common.txt -x env
+===============================================================
+Gobuster v3.6
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
+===============================================================
+[+] Url:                     http://10.114.173.66
+[+] Method:                  GET
+[+] Threads:                 10
+[+] Wordlist:                /usr/share/wordlists/dirb/common.txt
+[+] Negative Status codes:   404
+[+] User Agent:              gobuster/3.6
+[+] Extensions:              env
+[+] Timeout:                 10s
+===============================================================
+Starting gobuster in directory enumeration mode
+===============================================================
+/.hta.env             (Status: 403) [Size: 278]
+/.htaccess.env        (Status: 403) [Size: 278]
+/.hta                 (Status: 403) [Size: 278]
+/.htpasswd            (Status: 403) [Size: 278]
+/.htaccess            (Status: 403) [Size: 278]
+/.htpasswd.env        (Status: 403) [Size: 278]
+/admin                (Status: 301) [Size: 314] [--> http://10.114.173.66/admin/]
+/config.env           (Status: 200) [Size: 76]
+/index.html           (Status: 200) [Size: 5548]
+/server-status        (Status: 403) [Size: 278]
+Progress: 9228 / 9230 (99.98%)
+===============================================================
+Finished
+===============================================================
+
+
+New file turns up, /config.env, reachable with status 200
+
+Contains:
+APP_NAME=Wareville Gazette CMS
+CMS_USERNAME=admin
+CMS_PASSWORD=Gazette2026!
+
+
+Flag captured - THM{WEBSITE_HACKED001}
+
+Draft - Two strangers spotted casing downtown storefronts, could be the culprits! draft not openable.
+
+
+## Debrief
+Directory brute-forcing surfaced /admin and an exposed config.env file, and the leaked file was retrieved, exposing credentials that were then used against the admin login.
+
+Exposed configuration files are a common real-world source of credential leakage, and finding them is a core web recon skill.
+
+Flow:
+- Run gobuster with common wordlist
+- Rerun with env extension to find config.env
+- Retrieve config.env and authenticate to /admin
+
+The first enumeration pass used the correct target and wordlist, returning /.hta, /.htaccess, and /admin results that guided the next steps.
+
+
+Starting with a standard wordlist provides broad coverage quickly and produces actionable paths for follow-up.
+
+Flow:
+- Select common wordlist for directory discovery
+- Run gobuster against the target
+- Review 200, 301, and 403 responses
+
+
+Improvement:
+The homepage was reached at 766s before enumeration began, which is good practice, but the browser check was not followed by any explicit confirmation of the scan baseline.
+
+Flow:
+- Verify target reachability in browser
+- Record baseline response before scanning
+
 
 
 ## Lessons Learned
+Gobuster is a tool for directory brute-forcing - Requires a wordlist and a target site
+-x + " " + . + "filetype" - searches the same word list, but specific file types. '-x .env' at the end of command will run same wordlist, but look for .env at the end.
