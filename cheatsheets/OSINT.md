@@ -43,12 +43,60 @@ People often reuse the same username across different websites, such as social n
 
 ---
 
-## Script: Read `robots.txt`
+## Python: Check Paths Listed in `robots.txt`
 
-The repository includes [`robotstxt-check.py`](../scripts/robotstxt-check.py), which fetches `robots.txt` and lists non-empty `Disallow` directives. It does not request the listed paths. Run it only for a website you own or are authorised to assess.
+This example prompts for a base URL, downloads its `robots.txt` file, extracts `Disallow` paths and checks their HTTP status codes. It tries a `HEAD` request first and falls back to `GET` if the server responds with `405` or `501`.
 
-```console
-python3 scripts/robotstxt-check.py
+**Use only against sites you own or are authorised to test.** A path appearing in `robots.txt` does not grant permission to access it.
+
+```python
+from urllib.request import Request, urlopen
+from urllib.error import URLError, HTTPError
+from urllib.parse import urljoin
+
+base = input("Enter target URL (e.g. http://10.114.165.52): ").rstrip("/")
+
+# Download robots.txt
+try:
+    with urlopen(base + "/robots.txt", timeout=10) as response:
+        robots = response.read().decode("utf-8", errors="replace")
+except (URLError, TimeoutError) as error:
+    raise SystemExit(f"Could not fetch robots.txt: {error}")
+
+# Extract Disallow paths
+paths = [
+    line.split(":", 1)[1].strip()
+    for line in robots.splitlines()
+    if line.strip().lower().startswith("disallow:")
+    and line.split(":", 1)[1].strip()
+]
+
+if not paths:
+    print("No Disallow paths found.")
+    raise SystemExit
+
+print(f"\nFound {len(paths)} Disallow path(s).\n")
+
+# Check each discovered URL
+for path in paths:
+    url = urljoin(base + "/", path)
+    request = Request(url, method="HEAD")
+    try:
+        with urlopen(request, timeout=10) as response:
+            print(response.status, url)
+    except HTTPError as error:
+        if error.code in (405, 501):
+            try:
+                with urlopen(url, timeout=10) as response:
+                    print(response.status, url, "(GET fallback)")
+            except HTTPError as get_error:
+                print(get_error.code, url, "(GET fallback)")
+            except (URLError, TimeoutError) as get_error:
+                print("unreachable", url, get_error)
+        else:
+            print(error.code, url)
+    except (URLError, TimeoutError) as error:
+        print("unreachable", url, error)
 ```
 
 ### What the script does
@@ -59,8 +107,8 @@ Requests the public crawler-instructions file from the entered base URL.
 **Extract `Disallow` paths**  
 Collects non-empty `Disallow:` entries from the file.
 
-**Review the listed paths**
-The script prints the directives for review. A `Disallow` entry is not an access-control rule and does not grant permission to visit that path.
+**Check each URL**  
+Sends a `HEAD` request and prints the HTTP status. If `HEAD` is not supported (`405` or `501`), tries `GET` instead.
 
 **Limitations**  
 This is a basic learning script, not a full `robots.txt` parser. It does not interpret user-agent groups, wildcard rules or crawl-delay instructions. Some listed paths may be inaccessible, and HTTP status codes do not establish whether access is authorised.

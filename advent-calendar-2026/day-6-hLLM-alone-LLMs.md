@@ -1,15 +1,15 @@
-# Day 6: hLLM Alone — Large Language Models
-
-**Room:** Not recorded | **Difficulty:** Easy | **Date:** 12 December 2026 | **Tags:** artificial intelligence, language models
+# Day 6 hLLM Alone - Large Language Models
+**Link:** 
+**Difficulty:** Easy | **Date:** 2026-12-12 | **Tags:** web, privesc
 
 ## Summary
-Find out how large language models generate text and try one yourself.
+Find out how Large Language Models generate text, and use one yourself.
 McSkidy is convinced a human did not write the phishing email that emptied Wareville. The personalisation was too precise, the volume too fast for any person. She wants to understand the machine behind it, and she needs your help to look under the hood.
 
 ## Learning Objectives
-- Explain how a large language model generates text.
-- Define next-token prediction.
-- Use an LLM for security research and email analysis.
+Explain how a large language model generates text
+Define the concept of next-token prediction
+Use an LLM for security research and email analysis
 
 ## Notes
 ## How LLMs Generate Text
@@ -38,7 +38,7 @@ It considers every word in relation to every other word simultaneously. That is 
 Every modern AI chatbot you have used is built on a transformer-based large language model.
 
 
-LLMs predict the most likely next token.
+LLM's predict the probable 'next token'
 
 ## Lessons Learned
-**Flag:** `THM{lighthouse_secured!}`
+THM{lighthouse_secured!}

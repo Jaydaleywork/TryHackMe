@@ -1,6 +1,6 @@
-# Day 10: Let Myself In — SQL Injection
-
-**Room:** [TryHackMe: SQL Injection](https://tryhackme.com/room/sqli-aoc2026-doaxahxvpp) | **Difficulty:** Easy | **Date:** 11 December 2026 | **Tags:** web, SQL
+# Day 10 - Let Myself In
+**Link:** https://tryhackme.com/room/sqli-aoc2026-doaxahxvpp
+**Difficulty:** Easy | **Date:** 2026-12-11 | **Tags:** web, privesc
 
 ## Summary
 It started with an email. A too-good-to-be-true holiday giveaway (a fully paid December off, courtesy of the boss) landed in every inbox in Wareville at once. The whole town packed their bags and left. Every last resident, except McSkidy.
@@ -12,35 +12,39 @@ Which is why the alert now flashing on her board makes her sit forward. The Band
 McSkidy grins. If the Bandits' files are there for the taking, she's going in after them the exact same way they did. No key. No password. Time to sneak past the front door.
 
 ## Learning Objectives
-
-- Explain what an authentication bypass is and why login pages need robust protections.
-- Describe SQL injection and its potential impact.
-- Explain how parameterised queries prevent untrusted input from changing SQL syntax.
+Understand what an authentication bypass is and why login pages are prime targets
+Understand what SQL injection is and why it's dangerous
+Bypass a login using a basic SQL injection payload
+Understand how parameterised queries prevent SQL injection
 
 
 ## Notes
+Opened up Bank of Wareville admin portal, provided to me by TryHackMe.
+How to bypass admin portal?
 
-The room demonstrated why login forms must treat submitted values as data rather than executable query syntax. SQL injection occurs when untrusted input changes the meaning of a database query.
+Pasted:
+There are many ways to open that door. A few of the classics:
 
-Other authentication risks include weak default credentials, missing authorisation checks and insecure session handling. Address each with appropriate server-side controls.
+Default or weak credentials: leftover accounts like admin / admin that nobody ever got around to changing.
+Logic flaws: browsing straight to a page that forgets to check whether you logged in, or tampering with a value like isAdmin=false on its way to the server.
+Session and token tricks: guessing, replaying, or forging the cookie or token the app uses to remember who you are.
+SQL injection: feeding the login form input that rewrites the database query behind it, so the query approves you anyway. This is our focus today.
 
-**Flag:** `THM{SN34K3D_P45T_TH3_FR0NT_D00R}`
+
+Entered ' ' OR 1=1 --
+Successfulyl enterred the portal
+THM{SN34K3D_P45T_TH3_FR0NT_D00R}
 
 
 ## Lessons Learned
 
-Never build a query by concatenating untrusted input. Use parameterised queries so that user-supplied values remain data.
+' OR 1=1 --
+Above command closes off the username query, OR 1=1 makes the whole statement true, -- comments out the remaining query, preventing need for a password
 
-**Unsafe pattern:**
-
-```python
+Vulnerable
 query = "SELECT * FROM users WHERE username = '" + username + "' AND password = '" + password + "'"
 cursor.execute(query)
-```
 
-**Safer pattern:**
-
-```python
+Secure
 query = "SELECT * FROM users WHERE username = %s AND password = %s"
 cursor.execute(query, (username, password))
-```
