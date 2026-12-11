@@ -1,3 +1,5 @@
+**Advent room:** [Day 9 - Next Door Neighbour](../advent-calendar-2026/day-9-next-door-neighbour-IDOR.md)
+
 IDOR stands for Insecure Direct Object Reference, which is a mouthful for a very simple idea. Websites keep your data in numbered slots, and they often put that number straight into the web address so the site knows which one to fetch. That number is the coat check ticket. It becomes an IDOR when the site fetches whatever number you ask for without ever checking whether it is yours. The number is sitting in the address bar, and you are allowed to type anything you like in there.
 
 A web address carries instructions as well as a location. Everything before the ? says which page you want; everything after it tells that page what to show. Each instruction is a name and a value joined by =, and that pairing is called a parameter. Here the name is user_id and the value is 54, which is McSkidy's slot number. The page is not showing her account because she signed in as herself; it is showing her account because the address says 54.

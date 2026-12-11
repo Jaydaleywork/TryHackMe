@@ -1,6 +1,7 @@
 # Day 9 - Next Door Neighbour
 **Link:** https://tryhackme.com/room/idor-aoc2026-n8fbmwsa5v
 **Difficulty:** Easy | **Date:** 2026-12-11 | **Tags:** web, privesc
+**Cheat sheet:** [Insecure Direct Object References (IDOR)](../cheatsheets/IDOR.md)
 
 ## Summary
 McSkidy knows who she's dealing with now. The web focus, the way they work through a site endpoint by endpoint, the sheer cheek of it. The GET Bandits.

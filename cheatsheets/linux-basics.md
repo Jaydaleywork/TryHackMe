@@ -1,4 +1,5 @@
 # Linux Command Cheat Sheet
+**Advent room:** [Day 4 - /home Alone](../advent-calendar-2026/day-4-home-alone-linux.md)
 
 A quick reference for basic Linux commands and concepts.
 

@@ -1,6 +1,7 @@
 # Day 8 - Behind Every Door
 **Link:** https://tryhackme.com/room/directorybruteforcing-aoc2026-x8fj2k4rqp
 **Difficulty:** Easy | **Date:** 2026-12-11 | **Tags:** web, privesc
+**Cheat sheet:** [Directory brute-forcing](../cheatsheets/directory-brute-forcing)
 
 ## Summary
 McSkidy has been watching the GET Bandits' pattern for a few days now. Every target so far has had one thing in common: a website. Echo and Techo don't kick down doors; they click around websites until they find the one door nobody remembered to lock.

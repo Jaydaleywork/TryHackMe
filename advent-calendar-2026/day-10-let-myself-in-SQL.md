@@ -1,6 +1,7 @@
 # Day 10 - Let Myself In
 **Link:** https://tryhackme.com/room/sqli-aoc2026-doaxahxvpp
 **Difficulty:** Easy | **Date:** 2026-12-11 | **Tags:** web, privesc
+**Cheat sheet:** [SQL injection](../cheatsheets/SQL-injection.md)
 
 ## Summary
 It started with an email. A too-good-to-be-true holiday giveaway (a fully paid December off, courtesy of the boss) landed in every inbox in Wareville at once. The whole town packed their bags and left. Every last resident, except McSkidy.

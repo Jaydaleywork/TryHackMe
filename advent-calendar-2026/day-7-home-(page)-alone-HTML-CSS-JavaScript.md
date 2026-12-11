@@ -2,6 +2,7 @@
 
 **Link:** https://tryhackme.com/room/webbasics-aoc2026-hap1rzb4an  
 **Difficulty:** Easy | **Date:** 2026-12-12/13 | **Tags:** web, privesc
+**Cheat sheet:** [HTML, CSS and JavaScript](../cheatsheets/HTML-CSS-JavaScript.md)
 
 ---
 

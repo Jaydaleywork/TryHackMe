@@ -1,4 +1,5 @@
 # HTML
+**Advent room:** [Day 7 - Home (Page) Alone](../advent-calendar-2026/day-7-home-%28page%29-alone-HTML-CSS-JavaScript.md)
 
 HTML (HyperText Markup Language)
 

@@ -1,6 +1,7 @@
 # Day 5 - Open House - OSINT
 **Link:** https://tryhackme.com/room/osint-aoc2026-ux3m6ejgdy
 **Difficulty:** Easy | **Date:** 2026-12-10 | **Tags:** web, privesc
+**Cheat sheet:** [OSINT](../cheatsheets/OSINT.md)
 
 ## Summary
 Something about that phishing email has been bothering McSkidy all morning. It wasn't a generic scam. Every single person in Wareville got one, and every single one was different. The baker's mentioned her bakery by name. The harbourmaster's knew which boat he owned. The whole town clicked because every email read like it had been written by someone who actually knew them.
