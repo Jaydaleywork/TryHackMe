@@ -1,1 +1,7 @@
+Wordlist:
+https://github.com/Jaydaleywork/TryHackMe/edit/main/cheatsheets/directory-brute-forcing
 
+Status codes:
+200 - found it, open, reachable site
+301 - found it, redirects elsewhere, worth a look
+403 - found it, locked, can't get into.
