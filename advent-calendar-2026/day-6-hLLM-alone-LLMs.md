@@ -1,6 +1,7 @@
 # Day 6 hLLM Alone - Large Language Models
 **Link:** 
 **Difficulty:** Easy | **Date:** 2026-12-12 | **Tags:** web, privesc
+**Cheat sheet:** [Large language models](../cheatsheets/large-language-models.md)
 
 ## Summary
 Find out how Large Language Models generate text, and use one yourself.

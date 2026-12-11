@@ -1,3 +1,5 @@
+**Advent room:** [Day 10 - Let Myself In](../advent-calendar-2026/day-10-let-myself-in-SQL.md)
+
 In 2022, a flaw in F5's widely used BIG-IP gear (CVE-2022-1388) let unauthenticated attackers skip the login on its management interface entirely, while the humble ' OR 1=1 -- login bypass has been turning up in real breaches for over two decades.
 
 ### What Is SQL Injection?

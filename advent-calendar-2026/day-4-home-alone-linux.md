@@ -2,6 +2,7 @@
 
 **Link:** https://tryhackme.com/room/linuxcli-aoc2026-h0bct7wopg  
 **Difficulty:** Easy | **Date:** 2026-09-12 | **Tags:** web, privesc
+**Cheat sheet:** [Linux basics](../cheatsheets/linux-basics.md)
 
 ---
 

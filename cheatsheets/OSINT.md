@@ -1,4 +1,5 @@
 # OSINT (Open Source Intelligence)
+**Advent room:** [Day 5 - Open House](../advent-calendar-2026/day-5-open-house-OSINT.md)
 
 OSINT stands for **Open Source Intelligence**. Here, "open source" means information that is publicly available, not open-source software. Reading a public profile or a company's staff page are examples of OSINT. Gathering public information generally does not require hacking or passwords, although privacy rules, website terms and applicable laws still matter.
 

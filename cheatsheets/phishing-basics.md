@@ -1,3 +1,5 @@
+**Advent room:** [Day 3 - Gone Phishing](../advent-calendar-2026/day-3-gone-phishing.md)
+
 Phishing is a scam delivered electronically, usually by email, that tricks a person into doing something the attacker wants: clicking a link, typing a password, or approving a payment. The important word is person. Phishing does not defeat a firewall or crack any code. It defeats a busy, trusting human.
 
 That makes phishing a form of social engineering, the art of manipulating people rather than machines. Consider a con artist in a hotel lobby wearing a maintenance uniform. No lock is picked; the uniform simply persuades staff to hold the door. Put plainly, the attacker targets human judgment, because a person can be talked into opening a door that no software flaw would ever open.

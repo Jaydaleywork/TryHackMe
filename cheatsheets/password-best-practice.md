@@ -1,4 +1,5 @@
 # Password Best Pratice
+**Advent room:** [Day 2 - Key Under the Mat](../advent-calendar-2026/day-2-key-under-the-mat-passwords-and-MFA.md)
 
 ## BAD
 - 123456	Simple numeric pattern; #1 most common password globally.
