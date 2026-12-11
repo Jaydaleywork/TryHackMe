@@ -1,6 +1,11 @@
 Wordlist:
 https://github.com/Jaydaleywork/TryHackMe/edit/main/cheatsheets/directory-brute-forcing
 
+
+Tools:
+Gobuster
+
+
 Status codes:
 200 - found it, open, reachable site
 301 - found it, redirects elsewhere, worth a look
