@@ -1,4 +1,4 @@
-# HTML
+# HTML, CSS and JavaScript Cheat Sheet
 
 HTML (HyperText Markup Language)
 

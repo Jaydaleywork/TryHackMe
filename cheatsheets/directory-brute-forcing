@@ -1,12 +1,16 @@
-Wordlist:
-https://github.com/Jaydaleywork/TryHackMe/edit/main/cheatsheets/directory-brute-forcing
+# Directory Brute-Forcing
 
+Directory brute-forcing uses a wordlist to check for commonly named web paths. Use it only in an authorised lab or against a system you are permitted to test.
 
-Tools:
-Gobuster
+## Tool
 
+- **Gobuster:** A directory and file discovery tool.
+- **Wordlist:** [`common-browser-directories.md`](wordlists/common-browser-directories.md). It contains candidate path names; keep each entry on its own line.
 
-Status codes:
-200 - found it, open, reachable site
-301 - found it, redirects elsewhere, worth a look
-403 - found it, locked, can't get into.
+## Common HTTP Status Codes
+
+| Status | Meaning |
+| --- | --- |
+| `200` | The request succeeded. |
+| `301` | The resource redirects to another location. |
+| `403` | The server understood the request but refused access. |

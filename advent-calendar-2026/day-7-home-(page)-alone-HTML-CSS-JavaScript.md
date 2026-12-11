@@ -1,7 +1,6 @@
-# Day 7 Home (Page) Alone
+# Day 7: Home (Page) Alone — HTML, CSS and JavaScript
 
-**Link:** https://tryhackme.com/room/webbasics-aoc2026-hap1rzb4an  
-**Difficulty:** Easy | **Date:** 2026-12-12/13 | **Tags:** web, privesc
+**Room:** [TryHackMe: Web Basics](https://tryhackme.com/room/webbasics-aoc2026-hap1rzb4an) | **Difficulty:** Easy | **Date:** 12–13 December 2026 | **Tags:** HTML, CSS, JavaScript
 
 ---
 
