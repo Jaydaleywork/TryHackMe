@@ -1,6 +1,7 @@
-# Day 4: /home Alone — Linux
+# Day 4 - /home Alone - Linux
 
-**Room:** [TryHackMe: Linux](https://tryhackme.com/room/linuxcli-aoc2026-h0bct7wopg) | **Difficulty:** Easy | **Date:** 12 September 2026 | **Tags:** Linux, command line
+**Link:** https://tryhackme.com/room/linuxcli-aoc2026-h0bct7wopg  
+**Difficulty:** Easy | **Date:** 2026-09-12 | **Tags:** web, privesc
 
 ---
 
@@ -293,7 +294,7 @@ Two typos (`1s` instead of `ls`, and `systemct1` instead of `systemctl`) produce
 - Typed `systemct1` instead of `systemctl`.
 - Retyped the correct commands.
 
-**Tip:** Use `less +/THM{ call-ecto1.sh` to open the file and jump to a matching string.
+**Tip:** Use `less +/THM{ call-ecto1.sh` to open the file and jump towards the matching text.
 
 ---
 
