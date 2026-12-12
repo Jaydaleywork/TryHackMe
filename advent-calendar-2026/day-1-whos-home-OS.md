@@ -40,12 +40,15 @@ Mails
 - 30/11/2026, 07:58 phishing email
 
 30/11/2026 22:15:31 - Vihari remotely logs in
+
 01/12/2026 02:00:03 - Service account backup svc_backup
+
 01/12/2026 03:12:47 - Remote login from betti_user
 
 
 ## Lessons Learned
 lusrmgr.msc - program to see all users and groups
+
 Event viewer - diary
 - Windows logs -> Security
 - Filter current log
