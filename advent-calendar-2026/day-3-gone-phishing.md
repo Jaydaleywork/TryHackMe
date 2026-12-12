@@ -25,7 +25,7 @@ But first, one question. How could a single email convince an entire town, every
 
 
 ## Notes
-## Potential Phishing 1:
+### Potential Phishing 1:
 TBFC Comms Team
 comms@wareville.thm
 Fri, 04 Dec 2026 10:00
@@ -40,7 +40,7 @@ As always, reach out to Comms if there's something you'd like to see covered nex
 - Correct
 
 
-## Potential Phishing 2:
+### Potential Phishing 2:
 TBFC Rewards & Perks
 promo@fanbundle-rewards.info
 Thu, 03 Dec 2026 16:41
@@ -56,7 +56,7 @@ Claim yours before the offer closes tonight. Once the bundles run out, we won't 
 - Correct
 
 
-## Potential Phishing 3:
+### Potential Phishing 3:
 TBFC Cloud Drive Billing
 billing@cloud-tbfc-renew.info
 We Spotted Unusual Activity on Your TBFC Cloud Account
@@ -78,7 +78,7 @@ TBFC Cloud Billing Team
 - Correct
 
 
-## Potential Phishing 4
+### Potential Phishing 4
 TBFC IT Helpdesk
 helpdesk@wareville.thm
 Scheduled Maintenance This Weekend, No Action Needed
@@ -95,7 +95,7 @@ You may see a brief service interruption, but there's nothing you need to do on 
 - Correct
 
 
-## Potential Phishing 5
+### Potential Phishing 5
 TBFC Cloud Drive
 sales@cloud-storage-upgrade.web.id
 Upgrade to 250GB Storage Today
@@ -112,7 +112,7 @@ Upgrade to 250GB today at a discounted rate before this offer ends.
 - Marking as phishing
 - Correct
 
-## Potential Phishing 6
+### Potential Phishing 6
 Wareville Parcel Post
 tracking@parcel-post-updates.info
 Your Order Has Shipped, Track Your Package
@@ -129,7 +129,7 @@ Track your package now so you don't miss the delivery window.
 - Incorrect, doesn't contain TBFC or Wareville = phishing. My bad
 
 
-## Potential Phishing 7
+### Potential Phishing 7
 Wareville Parcel Post
 delivery@warevile-post.thm
 Missed Delivery: Your Package Needs a Redelivery Fee
@@ -146,7 +146,7 @@ Your package is now being held at the depot. Pay a small redelivery fee below to
 - Wareville was missing an 'l'....
 
 
-## Potential Phishing 8
+### Potential Phishing 8
 TBFC IT Support
 it-support@wareville.thm
 Your TBFC Password Expires in 3 Days
@@ -165,7 +165,7 @@ Update it before then to avoid getting locked out. If you've already changed it 
 - Incorrect, legitimate. Domain correct and addressed by name.
 
 
-## Potential Phishing 9
+### Potential Phishing 9
 Marcus Reyes
 marcus.reyes.bizdev@gmail.thm
 Business Development Opportunity
@@ -182,7 +182,7 @@ If you're interested, just reply with your resume and a good time to chat this w
 - I wouldn't reply, marking as phishing
 - Correct, phishing.
 
-## Potential Phishing 10
+### Potential Phishing 10
 TBFC Facilities
 facilities@wareville.thm
 Office Supplies Delivery Confirmation, Received at Front Desk
@@ -199,7 +199,7 @@ Let Facilities know if you'd like it delivered to your desk instead.
 - Correct
 
 
-## Potential Phishing 11
+### Potential Phishing 11
 Alicia Moreno
 alicia.moreno@wareville.thm
 Invite: 1:1 Catch-Up, Thursday 10am
@@ -217,8 +217,11 @@ Sending over our regular 1:1 for Thursday at 10am. Let me know if that time no l
 ## Lessons Learned
 
 Authority: it claimed to come from the reader's own employer. We tend to comply with requests that appear to come from someone in charge.
+
 A tempting offer: a fully paid December off. A generous, unexpected gift lowers our guard and makes us want the message to be real.
+
 Urgency: act now, before the offer disappears. Time pressure pushes people to react instead of pause and check.
+
 Real sender versus display name. The friendly name at the top of an email is just a label the sender chooses. Anyone can set their display name to TBFC HR. What matters is the real address hiding behind it. On most mail apps you tap or click the name to expand the true address. If the label says TBFC but the address is a stranger, that mismatch is your first flag.
 
 Lookalike domains. Attackers register domains that resemble the real one at a glance. Compare wareville.thm against wareviIle.thm, which swaps the lowercase l for a capital I. Others add words, like wareville-hr.thm, or drop a letter, like warevile.thm. These are lookalike domains, built to survive a quick glance and fail a careful one.
