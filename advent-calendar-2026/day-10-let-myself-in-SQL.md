@@ -35,22 +35,26 @@ Session and token tricks: guessing, replaying, or forging the cookie or token th
 SQL injection: feeding the login form input that rewrites the database query behind it, so the query approves you anyway. This is our focus today.
 
 
-Entered ' ' OR 1=1 --
+Entered `' ' OR 1=1 --`
 
 Successfulyl enterred the portal
 
-Flag obtainedTHM{SN34K3D_P45T_TH3_FR0NT_D00R}
+Flag obtained `THM{SN34K3D_P45T_TH3_FR0NT_D00R}`
 
 
 ## Lessons Learned
 
-' OR 1=1 --
+`' OR 1=1 --`
 Above command closes off the username query, OR 1=1 makes the whole statement true, -- comments out the remaining query, preventing need for a password
 
 Vulnerable
+```
 query = "SELECT * FROM users WHERE username = '" + username + "' AND password = '" + password + "'"
 cursor.execute(query)
+```
 
 Secure
+```
 query = "SELECT * FROM users WHERE username = %s AND password = %s"
 cursor.execute(query, (username, password))
+```
