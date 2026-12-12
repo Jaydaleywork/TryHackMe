@@ -23,7 +23,9 @@ The OS keeps a list of everyone allowed to use the machine, checks who you are w
 
 ## Notes
 FLAG THM{b3tt1_d4ngs_l0ck3d_0ut}  -  thanks Steve the Snowman
+
 Administrators - Administrator, betti_user, McSkiddy_Admin, vihari
+
 New accounts - Buzz, created by vihari 30/11/2026 10:05:22, betti_user, created by Adminstrator 29/11/2026 23:47:36, holly, created by vihari 11:20:14
 
 Notice Board
