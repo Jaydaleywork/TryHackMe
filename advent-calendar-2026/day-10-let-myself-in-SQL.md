@@ -27,14 +27,19 @@ Pasted:
 There are many ways to open that door. A few of the classics:
 
 Default or weak credentials: leftover accounts like admin / admin that nobody ever got around to changing.
+
 Logic flaws: browsing straight to a page that forgets to check whether you logged in, or tampering with a value like isAdmin=false on its way to the server.
+
 Session and token tricks: guessing, replaying, or forging the cookie or token the app uses to remember who you are.
+
 SQL injection: feeding the login form input that rewrites the database query behind it, so the query approves you anyway. This is our focus today.
 
 
 Entered ' ' OR 1=1 --
+
 Successfulyl enterred the portal
-THM{SN34K3D_P45T_TH3_FR0NT_D00R}
+
+Flag obtainedTHM{SN34K3D_P45T_TH3_FR0NT_D00R}
 
 
 ## Lessons Learned
