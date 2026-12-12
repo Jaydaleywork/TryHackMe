@@ -18,6 +18,7 @@ Build a strong password using known best practices.
 Understand password managers and multi-factor authentication (MFA).
 
 ## Notes
+### From social media profiles:
 ### Elf Jake T.
 - Nickels
 - 2015
