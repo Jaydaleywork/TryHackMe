@@ -210,3 +210,51 @@ This example requires more than simply issuing duplicate requests. The applicati
 
 
 Race conditions allow attackers to exploit the timing of concurrent requests to bypass application restrictions.
+
+
+### How to find the HTTP request format?
+Step 1: Open the website
+
+Navigate to your  target:
+
+http://
+
+Step 2: Open Developer Tools
+
+Press F12.
+
+This opens the browser's Developer Tools.
+
+Step 3: Select the Network tab
+
+Click Network.
+
+This displays HTTP requests made by your browser.
+
+Step 4: Perform the action
+
+With the Network tab open, click:
+
+Issue Investigation Token
+
+Your browser sends a request to the application's backend.
+
+Step 5: Inspect the request
+
+Look for a request containing:
+
+/api/reports/12/issue-token
+
+You should see something similar to:
+
+Name	Method	Status
+issue-token	POST	200
+
+Click the request and open Headers.
+
+Under General, you'll find:
+
+Request URL
+Request Method
+Status Code
+That's how you discover which HTTP method the application uses.
