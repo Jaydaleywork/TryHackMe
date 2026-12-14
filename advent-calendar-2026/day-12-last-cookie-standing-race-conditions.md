@@ -258,3 +258,12 @@ Request URL
 Request Method
 Status Code
 That's how you discover which HTTP method the application uses.
+
+For example, a POST request might include:
+
+An authentication cookie.
+A JSON request body.
+A CSRF token.
+An authorization header.
+
+Choosing POST alone doesn't guarantee that your script can reproduce the browser's request.
