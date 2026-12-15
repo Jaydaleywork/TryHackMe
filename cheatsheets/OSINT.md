@@ -5,9 +5,8 @@ OSINT stands for **Open Source Intelligence**. Here, "open source" means informa
 
 This is useful to attackers because publicly available information can reveal details about a target without directly interacting with them.
 
----
 
-## `robots.txt`
+### `robots.txt`
 
 Many websites publish a `robots.txt` file at the root of their site. It gives web crawlers instructions about which paths they should avoid crawling.
 
@@ -19,7 +18,7 @@ Many websites publish a `robots.txt` file at the root of their site. It gives we
 
 ---
 
-## Metadata
+### Metadata
 
 Files may contain information about how they were created, known as **metadata**.
 
@@ -33,7 +32,7 @@ Files may contain information about how they were created, known as **metadata**
 
 ---
 
-## Username Reuse
+### Username Reuse
 
 People often reuse the same username across different websites, such as social networks, forums and gaming services. Searching for a public username can help identify other accounts that use the same handle. A matching username alone does not prove that the accounts belong to the same person.
 
@@ -44,7 +43,7 @@ People often reuse the same username across different websites, such as social n
 
 ---
 
-## Python: Check Paths Listed in `robots.txt`
+#### Python: Check Paths Listed in `robots.txt`
 
 This example prompts for a base URL, downloads its `robots.txt` file, extracts `Disallow` paths and checks their HTTP status codes. It tries a `HEAD` request first and falls back to `GET` if the server responds with `405` or `501`.
 
