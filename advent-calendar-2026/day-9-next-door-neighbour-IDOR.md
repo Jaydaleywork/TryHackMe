@@ -83,3 +83,6 @@ Theory: Two different checks need to happen when you ask a website for something
 Theory: NTQ= is just the number 54 written in Base64, which is a way of rewriting data using a limited set of characters. It is a disguise, not a lock. Anything written in Base64 can be turned straight back with no password and no effort, either with the base64 -d command or by pasting it into the free web tool CyberChef.
 
 Instead of counting user_id's, the site should give long, random identifiers, so next number isn't guessible, perhaps by chance.
+
+### Linked Sources
+Cheatsheet - [IDOR](../cheatsheets/IDOR.md)
