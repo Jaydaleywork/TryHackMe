@@ -333,3 +333,6 @@ Files containing shell commands. The `.sh` suffix is conventional; execution dep
 
 **Pipe (`|`)**  
 Passes the output of one command into another. For example, `cat call-ecto1.sh | less` opens file content in a scrollable pager; press `q` to exit.
+
+## Linked Sources
+Cheatsheet [Useful Linux Commands](../cheatsheets/linux-basics.md)
