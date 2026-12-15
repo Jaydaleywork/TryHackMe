@@ -4,7 +4,6 @@
 **Difficulty:** Easy | **Date:** 2026-12-12/13 | **Tags:** web, privesc
 **Cheat sheet:** [HTML, CSS and JavaScript](../cheatsheets/HTML-CSS-JavaScript.md)
 
----
 
 ## Summary
 
@@ -12,7 +11,7 @@ Learn how the web works and meet new AoC characters along the way.
 
 Home alone in an empty Wareville, McSkidy isn't ready to panic. Last week on Day 6, she used an LLM to investigate the email that sent Wareville away on holiday. Today, it's time to focus on the suspicious URL buried inside it. By taking it apart and learning how the website really works, we will uncover who was behind the phishing email and learn many things along the way.
 
----
+
 
 ## Learning Objectives
 
@@ -20,7 +19,7 @@ Home alone in an empty Wareville, McSkidy isn't ready to panic. Last week on Day
 - Explore how the World Wide Web works behind the scenes.
 - Investigate the URL and get closer to uncovering the AoC mystery.
 
----
+
 
 ## Notes
 
@@ -96,7 +95,7 @@ A legitimate HR gift form should not ask for your system password. This is a maj
 **Line 35: `type="submit"`**  
 Clicking **Claim My Gift** submits the form, sending its submitted fields to the server.
 
----
+
 
 ## Lessons Learned
 
@@ -270,3 +269,6 @@ Asks the browser to store a cookie. `HttpOnly` prevents client-side JavaScript f
 Marks the beginning of an HTML document in the response body.
 
 *Note: The original notes ended partway through the HTTP response example. The example above is closed for readability, not presented as a complete captured response.*
+
+## Linked Sources
+Cheatsheets - [HTML, CSS, JavaScript Key Commands](../cheatsheets/HTML-CSS-JavaScript.md)
