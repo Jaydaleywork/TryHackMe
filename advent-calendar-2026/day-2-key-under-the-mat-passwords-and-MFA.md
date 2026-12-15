@@ -60,3 +60,6 @@ Understand password managers and multi-factor authentication (MFA).
 - Prefer long, unique passwords over short passwords with predictable substitutions.
 - Use a password manager to create and store different passwords for each account.
 - Enable MFA to add another verification step if a password is compromised.
+
+## Reference Links
+Cheatsheet - [Password Best Practice](../cheatsheets/password-best-practice.md)
