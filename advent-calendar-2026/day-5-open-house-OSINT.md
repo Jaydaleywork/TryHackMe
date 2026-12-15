@@ -309,3 +309,7 @@ for path in paths:
     except (URLError, TimeoutError) as error:
         print("unreachable", url, error)
 ```
+
+## Linked Sources
+Cheatsheet - [OSINT](../cheatsheets/OSINT.md)
+Robots.txt checker script [robotstxt-check.py](../scripts/robotstxt-check.py)
