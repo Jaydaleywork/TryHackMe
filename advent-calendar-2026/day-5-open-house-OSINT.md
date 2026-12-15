@@ -21,13 +21,14 @@ Opened Firefox, visited http://10.114.165.52 That is the public website for the 
 Our Team
 
 The Gazette is produced by a small newsroom. If you have a story, contact the relevant desk directly.
-Name	Role	Email
-Marguerite Holloway	Editor	marguerite.holloway@gazette.thm
-Jamie Frostwood	Features Editor	jamie.frostwood@gazette.thm
-Priya Danniston	Harbour Correspondent	priya.danniston@gazette.thm
-Ade Marchetti	Business Desk	ade.marchetti@gazette.thm
-Tomas Bell	Photography	tomas.bell@gazette.thm
-Nell Okonkwo	Subscriptions	nell.okonkwo@gazette.thm
+| Name	| Role	| Email | 
+|---|---|---|
+|Marguerite Holloway	| Editor	| marguerite.holloway@gazette.thm|
+|Jamie Frostwood	| Features Editor	| jamie.frostwood@gazette.thm|
+|Priya Danniston	| Harbour Correspondent	| priya.danniston@gazette.thm|
+|Ade Marchetti	| Business Desk	| ade.marchetti@gazette.thm|
+|Tomas Bell	| Photography	| tomas.bell@gazette.thm|
+|Nell Okonkwo	| Subscriptions	| nell.okonkwo@gazette.thm|
 
 We also know the e-mail formatting, so it's easy to target anyone with firstname.lastname@business.thm
 
