@@ -54,3 +54,6 @@ Event viewer - diary
 - Filter current log
 - User account creation = event ID 4720
 - Someone logs in = event ID 4626
+
+## Source Links
+Cheatsheet [Event Viewer ID's](../cheatsheets/event-viewer-event-ids.md)
