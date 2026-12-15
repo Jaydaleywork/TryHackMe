@@ -58,3 +58,6 @@ Secure
 query = "SELECT * FROM users WHERE username = %s AND password = %s"
 cursor.execute(query, (username, password))
 ```
+
+## Linked Sources
+Cheatsheet - [What is SQL Injection](../cheatsheets/SQL-injection.md)
