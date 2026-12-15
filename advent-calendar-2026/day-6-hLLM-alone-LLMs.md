@@ -13,7 +13,7 @@ Define the concept of next-token prediction
 Use an LLM for security research and email analysis
 
 ## Notes
-## How LLMs Generate Text
+### How LLMs Generate Text
 Think about the autocomplete on your phone. You type "Happy" and it suggests "Christmas". You type "I hope you have a" and it suggests "wonderful" or "great".
 
 Your phone is not reading your mind. It is making an educated guess based on which words tend to follow each other.
@@ -24,14 +24,14 @@ When the attacker fed each employee's name and job title into the model, it did 
 
 Each word in the email was chosen because it was the most likely next word, given everything that came before it. The result sounded like it came from a real HR team because real HR emails are exactly what it learned from.
 
-## Next-Token Prediction
+### Next-Token Prediction
 The technical term for this is next-token prediction. A token is roughly one word, though short common words sometimes share a token and longer words may split into two or three.
 
 The model reads everything in the message so far, then picks the single most probable next token. It adds that token to the message, reads everything again, and picks the next one. It repeats this process until the email is complete.
 
 One step at a time. Over and over. That is the whole mechanism.
 
-## The Transformer
+### The Transformer
 Large language models are built on an architecture called the transformer. The one thing worth knowing about it at this stage is that, unlike older systems that read text word by word from left to right, the transformer reads the whole input at once.
 
 It considers every word in relation to every other word simultaneously. That is what kept each phishing email coherent from opening to sign-off, with the employee's name, role, and manager consistent throughout.
@@ -43,3 +43,6 @@ LLM's predict the probable 'next token'
 
 ## Lessons Learned
 THM{lighthouse_secured!}
+
+## Linked Sources
+Cheatsheet - [Transformers, How LLM Works](../cheatsheets/large-language-models.md)
