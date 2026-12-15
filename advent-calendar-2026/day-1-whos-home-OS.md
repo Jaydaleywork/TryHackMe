@@ -55,5 +55,5 @@ Event viewer - diary
 - User account creation = event ID 4720
 - Someone logs in = event ID 4626
 
-## Source Links
+## Linked Sources
 Cheatsheet [Event Viewer ID's](../cheatsheets/event-viewer-event-ids.md)
