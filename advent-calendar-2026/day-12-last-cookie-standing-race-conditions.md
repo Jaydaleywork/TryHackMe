@@ -267,3 +267,6 @@ A CSRF token.
 An authorization header.
 
 Choosing POST alone doesn't guarantee that your script can reproduce the browser's request.
+
+## Linked Sources
+Script - [Race Condition Trigger Script](../https://github.com/Jaydaleywork/TryHackMe/blob/main/scripts/race-condition.py)
