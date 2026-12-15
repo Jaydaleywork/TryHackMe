@@ -28,7 +28,28 @@ Spot an attacker's signature repeated across many packets
 
 
 ## Notes
+During computer data transfer, data is wrapped into packets. It is given a "from" and "to" address. Web pages may be too big, so they are split into hundreds of packets, each sent separately and reassembled at the other end.
 
+
+All attack commands are sent as one or more packets from an attacker, thus always having a trace.
+
+
+Every device on a network has an IP address, something like 10.87.45.2. Every packet will contain a source and destination IP Address.
+
+
+Computers agree on a shared language, called a protocol. These could include:
+
+| Protocol | What it is used for |
+|---|---|
+| HTTP | Loading web pages and talking to web-based control panels|
+| DNS | Turning a name like `vaulthaxors.thm` into an IP address, the network's phone book |
+| TCP | The underlying connection that carries HTTP (and much else) reliably from one end to the other |
+
+
+Every packet in a capture has it's protocol tagged, Wireshark shows us the tag. If a packet is HTTP, it's almost certainly a web request or response. 
+- Makes sense for a web-based control panel
+
+A packet capture is called a PCAP, and 
 
 
 ## Lessons Learned
