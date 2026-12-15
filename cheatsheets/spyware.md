@@ -4,7 +4,7 @@
 "Antivirus means I'm completely safe." Antivirus is genuinely helpful and worth having, but it's a safety net, not a force field. New malware is created faster than any single tool can catch all of it. Your habits matter just as much.
 "It's only a problem for big companies." Everyday people are targeted constantly, precisely because their passwords, bank logins, and accounts are valuable and often less protected.
 
-
+---
 ### Habits for Protection
 1. Use a password manager instead of your browser. A password manager is a separate app whose only job is to store your passwords in a proper locked vault. The vault stays locked behind one strong master password that you type and that isn't just sitting unlocked on the machine. If a stealer grabs the vault file, it gets a locked box with no key, very different from the browser's "here you go" behavior. As a bonus, a good password manager also creates long, unique passwords for every site, so one leak can't unlock everything else. Once your passwords are in the manager, clear the ones already saved in your browser, so there's nothing left there for a stealer to grab.
 
