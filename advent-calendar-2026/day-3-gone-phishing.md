@@ -243,3 +243,6 @@ The single most useful habit is checking where a link really goes without visiti
 - **Masked links:** The visible link text may differ from its destination. Preview the destination without opening it.
 - **Generic greetings:** An impersonal greeting may indicate a bulk message, although it is not proof of phishing on its own.
 - **Safe checking:** On a desktop, hover over a link to preview its destination. On a phone, press and hold to preview it. If unsure, navigate to the organisation's official site independently or contact it through a known channel.
+
+## Linked Sources
+[PhishingBasics](../cheatsheets/phishing-basics.md)
