@@ -32,16 +32,19 @@ The Gazette is produced by a small newsroom. If you have a story, contact the re
 
 We also know the e-mail formatting, so it's easy to target anyone with firstname.lastname@business.thm
 
-Visiting http://10.114.165.52/robots.txt
+Visiting `http://10.114.165.52/robots.txt`
 
 Contents:
+```
 User-agent: *
 Allow: /
 Disallow: /archive/
+```
 
-Visiting http://10.114.165.52/archive/
+Visiting `http://10.114.165.52/archive/`
 
 Contents:
+
 Contributor Archive
 
 Internal reference for the newsdesk. Byline handles are used in the copy system and on filed documents. Not linked from the public site.
@@ -69,9 +72,10 @@ Annual Report 2025 (PDF)
 
 Saving PDF to machine.
 
-Running exiftool inside cmd
+Running `exiftool` inside cmd
 
 Metadate includes:
+```
 root@ip-10-114-187-90:~# exiftool Downloads/WarevilleGazetteAnnualReport2025.pdf
 ExifTool Version Number         : 12.76
 File Name                       : WarevilleGazetteAnnualReport2025.pdf
@@ -97,27 +101,30 @@ Trapped                         : False
 Page Mode                       : UseNone
 Page Count                      : 1
 
-Username = jfrostwood
+```
 
-Appears to link to Jamie Frostwood	Features Editor	jamie.frostwood@gazette.thm from the earlier publish.
+Username = jfrostwood, appears to link to Jamie Frostwood	Features Editor	jamie.frostwood@gazette.thm from the earlier publish.
 
 From the archive site:
 jfrostwood
+
 Jamie Frostwood has written for the Gazette since 2019 and took over the features desk in 2023. Covers the town council, the harbour redevelopment, and the winter markets. Keen sea swimmer, reluctant cyclist.
 
 ## Debrief
-Running exiftool on the downloaded report surfaced embedded document metadata that identifies a staff member, a reusable username.
+Running `exiftool` on the downloaded report surfaced embedded document metadata that identifies a staff member, a reusable username.
 
 Document metadata routinely leaks author identities usable for attribution and pretext building.
 
 Flow:
 - Download report to local directory
-- Run exiftool on the file
+- Run `exiftool` on the file
 - Read Author metadata field
 
 
 
 Fetching robots.txt and then loading the archive path shows a non-linked page was reached through public discovery.
+
+---
 
 Crawler directives disclose paths the owner did not intend to surface, a common OSINT entry point.
 
@@ -125,7 +132,7 @@ Flow:
 - Fetch robots.txt
 - Load disallowed archive path
 
-
+---
 
 Robots.txt was fetched, but no disallowed path request appears in the log before the archive visits. Confirm each Disallow entry is explicitly loaded.
 
@@ -143,21 +150,29 @@ Flow:
 
 Theory: OSINT stands for Open Source Intelligence. "Open source" here has nothing to do with software; it just means the information is out in the open and free for anyone to access. Reading someone's public profile is OSINT. Looking up a company's staff page is OSINT. No hacking, no passwords, no laws broken. That is exactly what makes it so useful to attackers, and so hard to spot: the target never even knows you were looking.
 
+---
+
 Theory: Most websites have a file called robots.txt sitting at the root of the site. It is a polite note to search engines like Google, listing the pages the site owner would rather not have appear in search results. Two things to know about it. First, it is public, and you can read it just by visiting it. Second, "please don't index this" is not the same as "you can't go here". It is a note asking search engines to look away, and nothing more.
+
+---
 
 Theory: Every file quietly records information about itself, called metadata. A photo remembers the camera that took it, the date, and sometimes the exact GPS location. A document remembers the program that made it and, very often, the account name of the person who wrote it. None of this shows on screen when you open the file. It is written automatically, and almost nobody publishing a file knows it is in there.
 
+---
+
 Theory: Hardly anyone invents a fresh username for every website they join. People pick a handle they like and reuse it for years, across social media, forums, gaming accounts, and work systems. So one username found in one place becomes a thread you can pull. Search for it everywhere and you start collecting the same person's accounts, one after another. There are tools that automate this, such as Sherlock and WhatsMyName, which check a single name against hundreds of sites at once.
+
+---
 
 Automate robots.txt Disallow path testing
 Use a quick script to enumerate and status-check each Disallow entry from robots.txt.
 
-## Script to enumerate and status-check each Disallow entry from robots.txt
+### Script to enumerate and status-check each Disallow entry from robots.txt
 
 - Asked Copilot about the automation and how to do it, here is the result:
 - It provided a Python script:
 
-
+```
 import requests
 from urllib.parse import urljoin
 
@@ -224,8 +239,8 @@ for path in paths:
     except (URLError, TimeoutError) as error:
         print("unreachable", url, error)
 
-
-## Some websites don't support HEAD requests.
+```
+### Some websites don't support HEAD requests.
 
 For example:
 
@@ -236,8 +251,8 @@ For example:
 A 405 doesn't necessarily mean the page is inaccessible.
 
 
-# Fallback script, which resorts to GET if HEAD requests aren't supported:
-
+### Fallback script, which resorts to GET if HEAD requests aren't supported:
+```
 from urllib.request import Request, urlopen
 from urllib.error import URLError, HTTPError
 from urllib.parse import urljoin
@@ -293,3 +308,4 @@ for path in paths:
 
     except (URLError, TimeoutError) as error:
         print("unreachable", url, error)
+```
