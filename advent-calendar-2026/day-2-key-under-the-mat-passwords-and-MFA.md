@@ -61,5 +61,5 @@ Understand password managers and multi-factor authentication (MFA).
 - Use a password manager to create and store different passwords for each account.
 - Enable MFA to add another verification step if a password is compromised.
 
-## Reference Links
+## Linked Sources
 Cheatsheet - [Password Best Practice](../cheatsheets/password-best-practice.md)
