@@ -84,5 +84,5 @@ Theory: NTQ= is just the number 54 written in Base64, which is a way of rewritin
 
 Instead of counting user_id's, the site should give long, random identifiers, so next number isn't guessible, perhaps by chance.
 
-### Linked Sources
+## Linked Sources
 Cheatsheet - [IDOR](../cheatsheets/IDOR.md)
