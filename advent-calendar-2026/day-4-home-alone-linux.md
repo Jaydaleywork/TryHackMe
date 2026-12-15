@@ -4,7 +4,6 @@
 **Difficulty:** Easy | **Date:** 2026-09-12 | **Tags:** web, privesc
 **Cheat sheet:** [Linux basics](../cheatsheets/linux-basics.md)
 
----
 
 ## Summary
 
@@ -12,7 +11,7 @@ With Wareville deserted, McSkidy has spent the last few hours doing the least gl
 
 Most of it was exactly what she'd expect. But then she spots something tucked in the back corner: an old test machine, dusty, quiet, clearly not touched in a long time. She still has the login for it, from... whenever this was. She can't quite remember.
 
----
+
 
 ## Learning Objectives
 
@@ -21,7 +20,7 @@ Most of it was exactly what she'd expect. But then she spots something tucked in
 - Check basic system information
 - Investigate a running service
 
----
+
 
 ## Notes
 
@@ -265,7 +264,6 @@ reply() {
 
 Investigated the script. Found the key: `THM{m3rry_chr1stm4s_mcsk1dy}`. The captured excerpt may not represent the complete script.
 
----
 
 ## Debrief
 
@@ -297,7 +295,6 @@ Two typos (`1s` instead of `ls`, and `systemct1` instead of `systemctl`) produce
 
 **Tip:** Use `less +/THM{ call-ecto1.sh` to open the file and jump towards the matching text.
 
----
 
 ## Lessons Learned
 
