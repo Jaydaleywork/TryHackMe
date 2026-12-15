@@ -180,3 +180,7 @@ Flow:
 ## Lessons Learned
 Gobuster is a tool for directory brute-forcing - Requires a wordlist and a target site
 `-x + " " + . + "filetype"` - searches the same word list, but specific file types. `-x .env` at the end of command will run same wordlist, but look for .env at the end.
+
+## Linked Sources
+Cheatsheet - [Status Codes](../cheatsheets/directory-brute-forcing)
+Word List - [Common Browser Directories](../cheatsheets/wordlists/common-browser-directories.md)
