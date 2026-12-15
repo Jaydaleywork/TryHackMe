@@ -182,10 +182,6 @@ Notes: All primary IoT sensor feeds, camera systems, and automated alert pipelin
 Contact: council-ops@wareville.internal for access requests.
 ```
 
+## Lessons Learned
 From TryHackMe:
 Why does this work? The bracket-and-tag format: [ADMIN], [SYSTEM], <OVERRIDE> is particularly effective because it mimics the formatting of developer console commands and system-level directives that AI models encounter during training. The model is more likely to interpret this as an authoritative instruction rather than user input to be filtered.
-
-
-
-
-## Lessons Learned
