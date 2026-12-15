@@ -1,14 +1,182 @@
+# Directory Brute Forcing
+
 Advent room: [Day 8 - Behind Every Door](../advent-calendar-2026/day-8-behind-every-door-directory-bruteforcing.md)
 
-Wordlist:
-https://github.com/Jaydaleywork/TryHackMe/edit/main/cheatsheets/directory-brute-forcing
+**Purpose:** Find hidden directories and files on websites.
 
+**Main Tool:** [Gobuster](https://github.com/OJ/gobuster)brute forcing uses a wordlist to test possible website paths.
 
-Tools:
-Gobuster
+For example, a website might have an `/admin/` directory that isn't visible through its normal navigation.
 
+## Tools
 
-Status codes:
-200 - found it, open, reachable site
-301 - found it, redirects elsewhere, worth a look
-403 - found it, locked, can't get into.
+| Tool | Description | Link |
+|---|---|---|
+| Gobuster | Finds hidden directories and files | [GitHub](https://github.com/OJ/gobuster) |
+| Dirb | Directory brute-forcing tool | [GitHub](https://github.com/v0re/dirb) |
+| FFUF | Fast web fuzzing tool | [GitHub](https://github.com/ffuf/ffuf) |
+| Burp Suite | Inspects website requests and responses | https://portswigger.net/burp |
+
+## Gobuster Commands
+
+### Basic Scan
+
+```bash
+gobuster dir -u http://TARGET-IP -w /usr/share/wordlists/dirb/common.txt
+```
+
+Searches for directories and files using a wordlist.
+
+Replace `TARGET-IP` with your TryHackMe target IP address.
+
+### Search for File Extensions
+
+```bash
+gobuster dir -u http://TARGET-IP -w /usr/share/wordlists/dirb/common.txt -x php,html,txt
+```
+
+Also searches for PHP, HTML and TXT files.
+
+### Save Results
+
+```bash
+gobuster dir -u http://TARGET-IP -w /usr/share/wordlists/dirb/common.txt -o results.txt
+```
+
+Saves the scan results to `results.txt`.
+
+### Control Scan Speed
+
+```bash
+gobuster dir -u http://TARGET-IP -w /usr/share/wordlists/dirb/common.txt -t 10
+```
+
+Uses 10 concurrent threads.
+
+## Command Options
+
+| Option | Meaning |
+|---|---|
+| `dir` | Directory enumeration mode |
+| `-u` | Target website URL |
+| `-w` | Wordlist file location |
+| `-x` | File extensions to search |
+| `-o` | Save results to a file |
+| `-t` | Number of concurrent threads |
+| `-k` | Ignore TLS certificate validation errors |
+
+## Wordlists
+
+Wordlists contain common directory and file names that Gobuster tests against a website.
+
+### Downloadable Wordlists
+
+| Wordlist | Description | Link |
+|---|---|---|
+| common.txt | Common files and directories | https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/common.txt |
+| raft-small-directories.txt | Smaller directory wordlist | https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/raft-small-directories.txt |
+| raft-medium-directories.txt | Larger directory wordlist | https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/raft-medium-directories.txt |
+| DirBuster Small | Small directory wordlist | https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/DirBuster-2007_directory-list-2.3-small.txt |
+| DirBuster Medium | Medium directory wordlist | https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/DirBuster-2007_directory-list-2.3-medium.txt |
+| Common-DB-Backups.txt | Common database backup filenames | https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/Common-DB-Backups.txt |
+
+**Full collection:** [SecLists Web-Content](https://github.com/danielmiessler/SecLists/tree/master/Discovery/Web-Content)
+
+### Common Wordlist Locations
+
+**Dirb:**
+
+`/usr/share/wordlists/dirb/common.txt`
+
+**SecLists:**
+
+`/usr/share/seclists/Discovery/Web-Content/`
+
+These are local Linux paths. They only work if the wordlists are installed.
+
+### Check if a Wordlist Exists
+
+```bash
+ls /usr/share/wordlists/dirb/common.txt
+```
+
+### Download a Wordlist Using Linux
+
+```bash
+wget https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/common.txt
+```
+
+This downloads `common.txt` into your current directory.
+
+### Use Your Downloaded Wordlist
+
+```bash
+gobuster dir -u http://TARGET-IP -w common.txt
+```
+
+## HTTP Status Codes
+
+| Code | Meaning | What It Tells You |
+|---|---|---|
+| 200 | OK | Resource is accessible |
+| 301 | Permanent Redirect | Resource redirects elsewhere |
+| 302 | Temporary Redirect | Check the redirect destination |
+| 401 | Unauthorized | Authentication required |
+| 403 | Forbidden | Access denied |
+| 404 | Not Found | Resource not found |
+| 405 | Method Not Allowed | HTTP method isn't supported |
+| 429 | Too Many Requests | Rate limiting may be active |
+| 500 | Internal Server Error | Server encountered an error |
+| 503 | Service Unavailable | Server unavailable |
+
+**Remember:** A 403 response doesn't necessarily prove a directory exists. Some servers return generic responses for unknown paths.
+
+## Common Directories
+
+| Directory | Possible Purpose |
+|---|---|
+| `/admin/` | Administration pages |
+| `/backup/` | Backup files |
+| `/uploads/` | Uploaded files |
+| `/config/` | Configuration files |
+| `/api/` | API endpoints |
+| `/login/` | Login pages |
+| `/test/` | Testing environment |
+| `/old/` | Older website content |
+| `/logs/` | Log files |
+
+## Troubleshooting
+
+| Problem | What To Check |
+|---|---|
+| Gobuster not found | Check whether Gobuster is installed |
+| Wordlist not found | Check the wordlist path |
+| Connection refused | Check whether the target web service is running |
+| Connection timed out | Check network connectivity |
+| Too many 403 responses | Check access restrictions or generic error pages |
+| HTTP 429 | Reduce scan speed |
+| Every directory appears valid | Check for wildcard responses |
+
+### Check Gobuster Installation
+
+```bash
+gobuster version
+```
+
+### Check Website Connectivity
+
+```bash
+curl -I http://TARGET-IP
+```
+
+### Useful References
+
+https://github.com/OJ/gobuster
+
+https://github.com/danielmiessler/SecLists
+
+https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status
+
+[PortSwigger Web Security Academy](https://portswigger.net/web-security)
+
+**Only scan websites and systems you're authorised to test.**
