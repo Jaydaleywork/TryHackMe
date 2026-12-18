@@ -49,7 +49,70 @@ Computers agree on a shared language, called a protocol. These could include:
 Every packet in a capture has it's protocol tagged, Wireshark shows us the tag. If a packet is HTTP, it's almost certainly a web request or response. 
 - Makes sense for a web-based control panel
 
-A packet capture is called a PCAP, and 
+A packet capture is called a PCAP, and stores every packet that crossed a network during a given window in time, in the exact order it arrived.
+
+
+### Wireshark
+Wireshark is a free tool that opens a packet capture and lays out every single packet in a list that's readable.
+Packet list usually top window, packet details are bottom-left, packet bytes are bottom-right.
+
+---
+
+|Column	| What it tells us|
+| ### | ### |
+|No.	| The packet's position in the capture|
+|Time	| When it was captured, relative to the start|
+|Source	| The IP address that sent the packet|
+|Destination	| The IP address the packet was sent to|
+|Protocol	| What language the packet is speaking, for example HTTP or DNS|
+|Info	| A short, human-readable summary of what the packet is doing|
+
+---
+
+If we wanted to know which computer a piece of traffic was sent to, the Destination column is exactly where we would look. If we wanted to know what kind of traffic we were looking at without reading a single byte of it ourselves, the Protocol column already tells us, Wireshark has done that identification work for us already.
+
+
+A real capture can contain thousands of packets, almost all of it irrelevant to whatever we are investigating. Scrolling through all of them by hand would take forever, and most of what we would see has nothing to do with our case. This is where the display filter bar comes in, the text box sitting just above the packet list.
+
+---
+
+In Wireshark, I have filtered the PCAP by HTTP only. This shows me HTTP traffic, web requests and web responses.
+
+'To read the whole exchange, request and response together, as readable text, we use Follow Stream.'
+
+Right-clicked the first packet, went to Follow -> HTTP stream.
+
+'Every request carries more than just an address to go to. It also carries a short line called the User-Agent, which identifies what program sent it. A normal browser sends something like this:
+
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+
+### Reading Login Details in the Packet Details Pane
+
+'Not every login sends its password as a plain form. Some send it inside a request header called Authorization. The town portal has a small staff login page behind one of these, and it is a good place to practise reading one before we meet the real thing.'
+
+Filtered for `http.request.uri == "/login"`
+
+Opened up the successful sign-in:
+```
+Frame 28: 253 bytes on wire (2024 bits), 253 bytes captured (2024 bits)
+Linux cooked capture v2
+Internet Protocol Version 4, Src: 172.16.99.10, Dst: 172.16.99.60
+Transmission Control Protocol, Src Port: 59684, Dst Port: 80, Seq: 1, Ack: 1, Len: 181
+Hypertext Transfer Protocol
+    GET /login HTTP/1.1\r\n
+    Host: 172.16.99.60\r\n
+    Authorization: Basic dG93bmhhbGw6Z2luZ2VyYnJlYWQ=\r\n
+        Credentials: townhall:gingerbread
+    User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36\r\n
+    Accept: */*\r\n
+    \r\n
+    [Full request URI: http://172.16.99.60/login]
+    [HTTP request 1/1]
+    [Response in frame: 32]
+```
+
+Credentials = gingerbread
+
 
 
 ## Lessons Learned
