@@ -80,11 +80,11 @@ In Wireshark, I have filtered the PCAP by HTTP only. This shows me HTTP traffic,
 
 'To read the whole exchange, request and response together, as readable text, we use Follow Stream.'
 
-Right-clicked the first packet, went to Follow -> HTTP stream.
+Right-clicked the first packet, went to `Follow` -> `HTTP stream`.
 
 'Every request carries more than just an address to go to. It also carries a short line called the User-Agent, which identifies what program sent it. A normal browser sends something like this:
 
-User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+`User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'`
 
 ### Reading Login Details in the Packet Details Pane
 
@@ -114,9 +114,126 @@ Hypertext Transfer Protocol
 Credentials = gingerbread
 
 
+### Investigating the Blackout
+
+Opening `blackout.pcapng`
+
+Filtered by `HTTP`
+
+User-Agent appears to be `GET-Bandits/1.0`
+
+Found
+```
+Frame 59: 95 bytes on wire (760 bits), 95 bytes captured (760 bits) on interface unknown, id 0
+Linux cooked capture v2
+Internet Protocol Version 4, Src: 10.80.74.54, Dst: 10.80.106.200
+Transmission Control Protocol, Src Port: 80, Dst Port: 54020, Seq: 244, Ack: 85, Len: 23
+[2 Reassembled TCP Segments (266 bytes): #57(243), #59(23)]
+Hypertext Transfer Protocol
+    HTTP/1.1 401 UNAUTHORIZED\r\n
+    Server: Werkzeug/3.1.8 Python/3.12.3\r\n
+    Date: Mon, 17 Aug 2026 05:19:54 GMT\r\n
+    WWW-Authenticate: Basic realm="Wareville Power Grid Admin"\r\n
+    Content-Type: text/html; charset=utf-8\r\n
+    Content-Length: 23\r\n
+    Connection: close\r\n
+    \r\n
+    [HTTP response 1/1]
+    [Time since request: 0.002742000 seconds]
+    [Request in frame: 55]
+    [Request URI: http://10.80.74.54/admin]
+    File Data: 23 bytes
+Line-based text data: text/html (1 lines)
+```
+The bandits were unauthorised to access
+
+Found credentials `Credentials: gridops:black0ut`
+
+Sign-in worked
+
+Attacker requested to cut power to `/admin/blackout`, `POST` request.
+
+Sending IP is `10.8-.106.200`
+
+-- http.request.method == "POST" filters for POST requests
+
+Followed HTTP Stream
+
+```
+POST /admin/blackout HTTP/1.1
+Host: 10.80.74.54
+Authorization: Basic Z3JpZG9wczpibGFjazB1dA==
+User-Agent: GET-Bandits/1.0
+Accept: */*
+Content-Length: 24
+Content-Type: application/x-www-form-urlencoded
+
+zone=all&action=shutdownHTTP/1.1 200 OK
+Server: Werkzeug/3.1.8 Python/3.12.3
+Date: Mon, 17 Aug 2026 05:19:56 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 464
+Connection: close
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Wareville Power Grid - Blackout</title>
+<style>
+body { font-family: Arial, sans-serif; background: #f2f2f2; margin: 40px; color: #222; }
+.panel { background: #ffffff; border: 1px solid #ccc; padding: 20px; max-width: 480px; margin: auto; }
+h1 { font-size: 18px; color: #b30000; }
+</style>
+</head>
+<body>
+<div class="panel">
+<h1>Grid Shutdown Confirmed</h1>
+<p>Zone: all</p>
+<p>Current status: OFFLINE</p>
+</div>
+</body>
+</html>
+```
+
+Followed check-in stream
+```
+GET /checkin?id=6 HTTP/1.1
+Host: 203.0.113.66:8080
+User-Agent: GET-Bandits/1.0
+Accept: */*
+
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Mon, 17 Aug 2026 05:20:13 GMT
+Content-Type: application/json
+Content-Length: 58
+
+{"flag":"THM{gr1d_g03s_d4rk_1n_w4r3v1ll3}","status":"ack"}
+```
+
+THM{gr1d_g03s_d4rk_1n_w4r3v1ll3} - Lesson Flag
 
 ## Lessons Learned
 
+I understand a blackout was caused as the task told me there was one, conducted by the GET Bandits. In a practical working environment, how would I know what was done/what occurred? I asked TryHackMe's AI.
+
+---
+I managed to find the answer for this 'What page did the attacker request to cut the power? ' but that's only because I clicked through until the characters matched. I have no idea how to use WireShark in a way that tells me the bandits ACTUALLY tried to cut power, i only know wthat because the task told me they did...
+
+---
+
+Echo
+HTTP requests show what a client asked the server to do; the request method and URI identify the action, while the matching response shows how the server replied. In this capture, the cut-power action is a POST, so start by filtering the packet list in Wireshark with http.request.method == "POST", then select that request and inspect the Request URI on its request line. That lets you connect the submitted action to the relevant page rather than clicking streams at random.
+
+---
+
+okay, i applied that filter and it makes sense. I see request method POST, request URI /admin/blackout, authorisation is gridops:black0ut. In a practical work environment, how would i even know what admin/blackout even does? How owuld I know that's what was happening?
+
+---
+
+
+Echo
+A URI like /admin/blackout is only a clue; from the capture alone, you generally cannot prove what an unfamiliar endpoint does just from its name. Here, the task gives the incident context, and the POST request to that URI is evidence of an action being sent; the matching HTTP response and nearby traffic can add context, while confirming the endpoint’s actual effect in real work would require trusted application documentation, server logs, or an authorized test. To inspect the response tied to the request you found, use Wireshark’s Follow > HTTP Stream on that POST and look at what the server sends back.
 
 
 
