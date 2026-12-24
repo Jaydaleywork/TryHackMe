@@ -227,7 +227,7 @@ HTTP requests show what a client asked the server to do; the request method and 
 
 ---
 
-okay, i applied that filter and it makes sense. I see request method POST, request URI /admin/blackout, authorisation is gridops:black0ut. In a practical work environment, how would i even know what admin/blackout even does? How owuld I know that's what was happening?
+okay, i applied that filter and it makes sense. I see request method POST, request URI /admin/blackout, authorisation is gridops:black0ut. In a practical work environment, how would i even know what admin/blackout even does? How would I know that's what was happening?
 
 ---
 
@@ -236,4 +236,5 @@ Echo
 A URI like /admin/blackout is only a clue; from the capture alone, you generally cannot prove what an unfamiliar endpoint does just from its name. Here, the task gives the incident context, and the POST request to that URI is evidence of an action being sent; the matching HTTP response and nearby traffic can add context, while confirming the endpoint’s actual effect in real work would require trusted application documentation, server logs, or an authorized test. To inspect the response tied to the request you found, use Wireshark’s Follow > HTTP Stream on that POST and look at what the server sends back.
 
 
-
+## Linked Sources
+Wireshark Cheatsheet [Wireshark Filters and Commands](../cheatsheets/wireshark.md)
