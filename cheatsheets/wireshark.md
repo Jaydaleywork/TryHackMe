@@ -1,4 +1,5 @@
 # Wireshark Cheatsheet
+Advent Room: [Day 15 - Who Turned Out the Lights](../advent-calendar-2026/day-15-who-turned-out-the-lights-network-traffic-analysis.md)
 
 Wireshark is a network packet analyser used to investigate network traffic, troubleshoot connections, and identify activity during cybersecurity incidents.
 
