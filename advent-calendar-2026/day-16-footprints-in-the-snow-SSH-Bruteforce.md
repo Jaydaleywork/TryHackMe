@@ -193,11 +193,11 @@ user@server:~$ cat /var/log/auth.log
 2026-07-27T10:22:06 corp-srv sshd[2190]: Accepted password for it-backup from 10.10.130.54 port 59811 ssh2
 ```
 
-|Log Entry	| Meaning| 
+| Log Entry	| Meaning | 
 | *** | *** |
-|Failed password	| A login attempt was made, but the password was incorrect.|
-|invalid user	| The username does not exist on the system.|
-|Accepted password	| A successful password login occurred.|
+| Failed password	| A login attempt was made, but the password was incorrect. |
+| invalid user	| The username does not exist on the system. |
+| Accepted password	| A successful password login occurred. |
 
 
 ### Spotting Brute-Force Behaviour
