@@ -213,6 +213,8 @@ Content-Length: 58
 
 THM{gr1d_g03s_d4rk_1n_w4r3v1ll3} - Lesson Flag
 
+
+
 ## Lessons Learned
 
 I understand a blackout was caused as the task told me there was one, conducted by the GET Bandits. In a practical working environment, how would I know what was done/what occurred? I asked TryHackMe's AI.
