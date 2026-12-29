@@ -1,4 +1,4 @@
-# Day 16 - Footprints in the Snow
+# Day 16 - Footprints in the Snow - SSH Brute Force
 **Link:** 
 **Difficulty:** Easy | **Date:** 2026-12-02 | **Tags:** web, privesc
 
