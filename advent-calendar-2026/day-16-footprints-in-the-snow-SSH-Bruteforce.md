@@ -11,8 +11,11 @@ Your mission is to help McSkidy investigate the compromised server, understand h
 
 ## Learning Objectives
 Understand what SSH is and how remote authentication works
+
 Learn how attackers perform password brute-force attacks against SSH services
+
 Recognise brute-force activity inside authentication logs
+
 Understand how to defend SSH servers against password attacks
 
 ## Notes
