@@ -305,4 +305,4 @@ Export metadata with exiftool -j to build machine-readable timelines for future 
 File signatures, magic bytes, linux commands for forensic examining like `exif`, `binwalk`, `unzip`, `strings`, `xxd`, `hexedit`
 
 ## Linked Sources
-[Digital Forensics Cheatsheet, File types, hexadecimal signatures, readable markers and commands](../cheatsheets/digital-forensics.md)
+[Digital Forensics Cheatsheet, File types, Hexadecimal Signatures, Readable Markers and Commands](../cheatsheets/digital-forensics.md)
