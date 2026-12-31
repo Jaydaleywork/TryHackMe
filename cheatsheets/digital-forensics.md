@@ -81,8 +81,26 @@ File signatures help identify **what a file actually is**, even if its name or e
 
 ### Commands
 #### Linux
-`file` - used to inspect the actual contents of a file and report the file type. Disregards name.
-`xxd` - used to analyse a file in raw bytes, raw hexadecimal on the left, contents on the right.
-`xxd file | head -2` same as above, displays the first couple of lines.
+`file` - Used to inspect the actual contents of a file and report the file type. Disregards name.
+
+`xxd` - Used to analyse a file in raw bytes, raw hexadecimal on the left, contents on the right.
+
+`xxd file | head -2` - Same as above, displays the first couple of lines.
+
 `hexedit` - Used to view and edit the individual bytes of a file, repair corrupted files. - Ctrl + X to exit, then Y to save changes. Leave without saving = Ctrl + C
+
+`exiftool` - Reads and displays hidden metadata inside a file
+
+`exiftool -DateTimeOriginal` - Displays exact original date and time it was taken
+
+`exiftool -GPSPosition` - Displays exact co ordinates of picture taken, degrees, minutes and seconds. This will not be readable by most maps, but `-c` with option `%.6f` will displays co ordinates in decimal, providing co ordinates as `latitude, longitude`. Any marked West or South must begin with a `-`, so 40.689200 N, 74.044500 W becomes 40.689200, -74.044500
+
+`exiftool filename -GPSPosition -c "%.6f"` - as above, readable as map co-ordinates
+
+`strings` - used to scan through a file's raw bytes and print out anything that forms a readable text,  ignoring the rest. 
+
+`unzip` - unzipped unprotected zip files.
+
+`unzip -p` - unzip, with password, e.g. `unzip -p thepassword filename.filetype`
+
 
