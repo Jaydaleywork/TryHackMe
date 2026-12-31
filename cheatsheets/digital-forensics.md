@@ -2,7 +2,24 @@
 ### Workbook 
 https://github.com/Jaydaleywork/TryHackMe/edit/main/advent-calendar-2026/day-17-unwrap-the-evidence-Digital-Forensics.md
 
-### File Types
+### File Types, signature, and readable marker.
+
+### File Signatures (Magic Bytes) - Beginner's Guide
+
+File signatures help identify **what a file actually is**, even if its name or extension has been changed. They're useful in cybersecurity when investigating unknown or suspicious files.
+
+- **File Type:** The kind of file, such as an image (JPEG), document (PDF) or program (EXE).
+- **File Extension:** The letters at the end of a filename, such as `.jpg`, `.pdf` or `.exe`.
+- **File Signature (Magic Bytes):** A unique or recognisable sequence of bytes that helps identify a file's format.
+- **Hex Signature:** The file signature written in hexadecimal (numbers 0-9 and letters A-F). For example, `FF D8 FF` indicates a JPEG image.
+- **Readable Marker:** Recognisable text within a file's bytes, such as `PDF`, `PNG` or `MZ`.
+- **Offset:** The position of a byte within a file. Offset `0` means the beginning.
+
+**Example:** Renaming `photo.jpg` to `document.pdf` doesn't actually turn it into a PDF. Its file signature can still reveal that it's a JPEG.
+
+**Remember:** Not every file has a unique signature. Some formats share signatures, while plain-text files (TXT) don't have a fixed one.
+
+
 | File Type | Hex Signature | Readable Marker / Notes |
 |---|---|---|
 | JPEG (.jpg/.jpeg) | `FF D8 FF` | `JFIF` or `Exif` may follow |
