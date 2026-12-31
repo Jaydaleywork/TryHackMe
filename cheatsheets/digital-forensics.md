@@ -4,8 +4,6 @@ https://github.com/Jaydaleywork/TryHackMe/edit/main/advent-calendar-2026/day-17-
 
 ### File Types, signature, and readable marker.
 
-### File Signatures (Magic Bytes) - Beginner's Guide
-
 File signatures help identify **what a file actually is**, even if its name or extension has been changed. They're useful in cybersecurity when investigating unknown or suspicious files.
 
 - **File Type:** The kind of file, such as an image (JPEG), document (PDF) or program (EXE).
