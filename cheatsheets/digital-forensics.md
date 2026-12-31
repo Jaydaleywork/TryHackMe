@@ -79,3 +79,10 @@ File signatures help identify **what a file actually is**, even if its name or e
 | WASM (.wasm) | `00 61 73 6D` | WebAssembly binary |
 
 
+### Commands
+#### Linux
+`file` - used to inspect the actual contents of a file and report the file type. Disregards name.
+`xxd` - used to analyse a file in raw bytes, raw hexadecimal on the left, contents on the right.
+`xxd file | head -2` same as above, displays the first couple of lines.
+`hexedit` - Used to view and edit the individual bytes of a file, repair corrupted files. - Ctrl + X to exit, then Y to save changes. Leave without saving = Ctrl + C
+
