@@ -44,6 +44,7 @@ Sometimes, only part of the signature is damaged, so some of the original magic 
 We encounter a corrupted file, no extension, first step is to ask the system to identify it using the file command.
 
 `file suspect_file`
+
 `data`
 
 This is the systems way of saying 'no idea mate'. This means the file **has** been tampered with.
@@ -75,17 +76,21 @@ File on desktop exists, grid_dump, no extension. Doesn't open. Directory is /hom
 Opened terminal, need to change directory from my home folder.
 
 `cd Desktop`
+
 `ls`
+
 
 `grid_dump`
 
 
 `file grid_dump`
+
 `data`
 
 File corrupted. 
 
 `hexedit grid_dump` 
+
 ```
 00000000   00 00 00 E0  00 10 4A 46  49 46 00 01  01 00 00 00  ......JFIF......
 00000010   00 00 00 00  FF E1 01 36  45 78 69 66  00 00 4D 4D  .......6Exif..MM
@@ -113,7 +118,7 @@ File corrupted.
 ---  grid_dump       --0x0/0x92B42--0%-----------------------------------------
 ```
 
-File type 00 00 00 E0 JFIF - Not a known file signature, readable marker is JFIF. This is the marker for JPEG.
+File type `00 00 00 E0 JFIF` - Not a known file signature, readable marker is `JFIF`. This is the marker for `JPEG`.
 
 Changing `00 00 00` to `FF D8 FF`
 
@@ -121,7 +126,7 @@ Changing `00 00 00` to `FF D8 FF`
 
 File now readable.
 
-Looks like a factory or plant, it says OPERATION-BLACKOUT across it.
+Looks like a factory or plant, it says `OPERATION-BLACKOUT` across it.
 
 
 ### Walkthrough Example
